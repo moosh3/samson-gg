@@ -117,7 +117,11 @@ const extras: { when: string; title: string; text: string; links?: [string, stri
   {
     when: "Tonight",
     title: "Stop making up your own passwords",
-    text: "When your phone or computer offers to create and save a password, let it. Every site gets a different one, so one leak stays one leak. While you’re there, turn on automatic updates.",
+    text: "Let a password manager do it. Every site gets a different one, so one leak stays one leak. The one built into your phone is a fine place to start. If you want one that works the same on everything you own, Bitwarden has a free plan and 1Password is paid. Both can be locked with your YubiKey. The one password you do have to remember goes on paper, with your backup codes.",
+    links: [
+      ["Bitwarden", "https://bitwarden.com"],
+      ["1Password", "https://1password.com"],
+    ],
   },
   {
     when: "This week",
@@ -331,8 +335,8 @@ export default function YubiPage() {
       <section className={s.section} id="more">
         <h2>What else can I do?</h2>
         <p className={s.lede}>
-          Your key protects your accounts. These protect your name, your number and your money. All
-          of them are free.
+          Your key protects your accounts. These protect your name, your number and your money. Unless
+          it says otherwise, they’re free.
         </p>
         <ol className={s.extras}>
           {extras.map(({ when, title, text, links }) => (
