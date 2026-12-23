@@ -9,7 +9,7 @@ const body = Figtree({ subsets: ["latin"], variable: "--yubi-body" });
 const robot = Martian_Mono({ subsets: ["latin"], variable: "--yubi-robot" });
 
 const title = "You got a YubiKey!";
-const description = "What it is, how to use it, and why the robots hate it. ..haha..";
+const description = "What it is, how to use it, and why the robots can’t.";
 
 export const metadata: Metadata = {
   title,
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 };
 
 const robotChores = [
-  "Learn every language",
-  "Write a perfect email from your bank",
-  "Fix the typos in the prince emails",
-  "Practice sounding like Alec",
-  "Guess “Fluffy123”",
+  "Read the entire internet",
+  "Recover from reading the entire internet",
+  "Write a flawless email from your bank",
+  "Learn to sound like Alec",
+  "Guess “Fluffy123” (first try)",
 ];
 
 const questions = [
@@ -63,16 +63,14 @@ export default function YubiPage() {
 
       <section className={`${s.section} ${s.split}`}>
         <div className={s.prose}>
-          <h2>
-            So, um, the robots. <span className={s.haha}>..haha..</span>
-          </h2>
+          <h2>The robots know your password</h2>
           <p>
-            You may have heard that AI is getting pretty good. Some of it has gone rogue and is now
-            attacking everything. ..haha.. It’s fine! We’re fine. Anyway, here’s a key.
+            Rogue AI is attacking everything now. Your email, your bank, possibly your fridge.
+            Experts say to stay calm and give your loved ones a small piece of plastic.
           </p>
           <p>
-            We got hold of its to-do list, and there’s one thing it can’t do. Your key only works
-            when somebody touches it, and AI <strong>does not have a finger</strong>.
+            Here’s why that works. Your key does nothing until somebody touches it. AI has read every
+            book ever written about fingers, and it <strong>still does not have one</strong>.
           </p>
           <p>
             <strong>The part that’s not a joke:</strong> scammers really do use AI. Fake emails don’t
@@ -93,7 +91,7 @@ export default function YubiPage() {
               Grow a finger
             </li>
           </ul>
-          <p>Status: stuck on last item. Very upset.</p>
+          <p>Status: blocked. Requested a finger. Request denied.</p>
         </div>
       </section>
 
@@ -159,7 +157,7 @@ export default function YubiPage() {
           Only touch your key when <strong>you</strong> are the one signing in. If somebody calls and
           asks you to touch it, or to read them a code, hang up. Even if they say they’re the bank.
           Even if
-          they sound exactly like me. ..haha..
+          they sound exactly like me.
         </p>
       </section>
 
@@ -168,8 +166,8 @@ export default function YubiPage() {
         <p className={s.signoff}>Merry Christmas!</p>
         <p>Stuck? Call me and we’ll set it up together. Love, Alec</p>
         <p className={s.ps}>
-          P.S. An AI helped make this page, and another one runs this website. They’re the nice ones.
-          ..haha..
+          P.S. An AI helped make this page, and another one runs this website. Neither has a finger.
+          We checked.
         </p>
       </footer>
     </main>

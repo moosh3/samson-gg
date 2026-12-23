@@ -104,7 +104,6 @@
 .steps h3 { margin: 10px 0 8px; }
 
 /* the robots */
-.haha { display: inline-block; font-family: var(--yubi-robot), monospace; font-size: 0.42em; letter-spacing: -0.04em; color: var(--red); vertical-align: middle; rotate: -4deg; }
 .prose h2 { margin-bottom: 24px; }
 .after { padding-top: 0; }
 .printout {
