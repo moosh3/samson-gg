@@ -124,6 +124,17 @@
 .printout .stuck { color: var(--red); font-weight: 700; }
 .printout .stuck::before { content: "[ ]"; }
 
+/* real news, laid out like a front page */
+.news { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 36px 0 40px; border-bottom: 2px solid var(--ink); }
+.news article { padding: 22px 0 28px; border-top: 2px solid var(--ink); }
+.news article:first-child { grid-column: 1 / -1; border-top-width: 6px; }
+.news h3 { margin: 4px 0 10px; font-family: var(--yubi-display), serif; font-size: 2rem; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+.news article:first-child h3 { font-size: clamp(2.3rem, 5vw, 3.6rem); }
+.news article > p { max-width: 38em; }
+.news .when { font-size: 1.0625rem; font-weight: 700; color: var(--red); }
+.news a, .lede a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.news a { display: inline-block; margin-top: 8px; padding: 6px 0; font-size: 1.0625rem; }
+
 /* the break-in */
 .night { background: var(--spruce); color: var(--snow); }
 .nightInner {
@@ -217,7 +228,7 @@
   .heroText { padding: 68px 0 0; text-align: center; }
   .heroText p { margin-inline: auto; margin-top: 24px; font-size: 1.25rem; }
   .ornament { width: 172px; margin-bottom: 28px; }
-  .split, .steps, .versus, .nightInner { grid-template-columns: 1fr; }
+  .split, .steps, .news, .versus, .nightInner { grid-template-columns: 1fr; }
   .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .compare tbody, .compare tr, .compare tbody th, .compare tbody td { display: block; }
   .compare tr { margin-bottom: 30px; }

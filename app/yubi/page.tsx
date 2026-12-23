@@ -28,6 +28,45 @@ const robotChores = [
   "Guess “Fluffy123” (first try)",
 ];
 
+// Every claim here comes from the linked source. Checked December 2026.
+const news = [
+  {
+    when: "Fall 2026",
+    headline: "An AI-powered attack hit DoorDash",
+    text: "About 274 million email addresses reportedly got out, along with names, phone numbers and home addresses. No passwords were listed, but it’s plenty for a very convincing fake phone call.",
+    source: "Have I Been Pwned",
+    href: "https://haveibeenpwned.com/Breach/DoorDash2026",
+  },
+  {
+    when: "September 2026",
+    headline: "AI agents broke into 395 organizations",
+    text: "One hacking operation sent hundreds of AI agents through a hole in some printer software. Schools got the worst of it. It’s always the printer.",
+    source: "GreyNoise",
+    href: "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+  },
+  {
+    when: "November 2025",
+    headline: "1.3 billion passwords turned up in one pile",
+    text: "They came from lists criminals pass around. They try each password on other sites to see who reused it. Fluffy123 is not doing well.",
+    source: "Troy Hunt",
+    href: "https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned/",
+  },
+  {
+    when: "All of 2025",
+    headline: "Scammers learned to fake a loved one’s voice",
+    text: "The FBI got more than 22,000 complaints involving AI, with over $893 million lost. Some callers pretend to be family in trouble. If “I” call you from jail, hang up and call me back.",
+    source: "FBI, page 39",
+    href: "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+  },
+  {
+    when: "March 2026",
+    headline: "Quantum computers got closer to cracking encryption",
+    text: "Google worked out how to break one very common kind with about 20 times less hardware than expected. Nobody has a machine that big yet, and the replacements are already being rolled out. Someday we’ll all need new keys, including this one. You’re getting socks that year.",
+    source: "Google Research",
+    href: "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+  },
+];
+
 const comparison = [
   {
     row: "Fooled by fake websites?",
@@ -105,10 +144,6 @@ export default function YubiPage() {
             Here’s why that works. Your key does nothing until somebody touches it. AI has read every
             book ever written about fingers, and it <strong>still does not have one</strong>.
           </p>
-          <p>
-            <strong>The part that’s not a joke:</strong> scammers really do use AI. Fake emails don’t
-            have typos anymore, and a fake phone call can sound like someone you know.
-          </p>
         </div>
         <div className={s.printout}>
           <h3>Rogue AI: to do</h3>
@@ -126,6 +161,31 @@ export default function YubiPage() {
           </ul>
           <p>Status: blocked. Requested a finger. Request denied.</p>
         </div>
+      </section>
+
+      <section className={`${s.section} ${s.after}`}>
+        <h2>The part that’s not a joke</h2>
+        <div className={s.news}>
+          {news.map(({ when, headline, text, source, href }) => (
+            <article key={headline}>
+              <p className={s.when}>{when}</p>
+              <h3>{headline}</h3>
+              <p>{text}</p>
+              <a href={href} target="_blank" rel="noreferrer">
+                Source: {source}
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className={s.lede}>
+          Your key can’t stop a company from losing your address. What it can do is make a stolen
+          password useless on its own, on every account where you set it up. Curious what’s already
+          out there? Look up your email at{" "}
+          <a href="https://haveibeenpwned.com" target="_blank" rel="noreferrer">
+            haveibeenpwned.com
+          </a>
+          .
+        </p>
       </section>
 
       <section className={`${s.section} ${s.after}`}>
