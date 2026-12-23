@@ -36,7 +36,7 @@ export function HeroKey() {
       <div className={s.heroInner}>
         <div className={s.heroText}>
           <h1>You got a YubiKey!</h1>
-          <p>It’s a tiny key that keeps strangers out of your accounts.</p>
+          <p>It’s a tiny key that keeps strangers and robots out of your accounts.</p>
           <p className={s.cue} role="status">
             {lit ? "That’s the whole trick. A website asks, you touch the gold part." : "Go on, touch the gold part."}
           </p>
@@ -68,42 +68,49 @@ const LOCKS = [
   {
     name: "Just a password",
     safe: false,
-    headline: "He’s in. The cookies are gone.",
-    why: "Your password leaked from some shopping site you forgot about. He tried it on your email and it worked.",
+    headline: "It’s in. The cookies are gone.",
+    why: "It found your password in a leak from some shopping site you forgot about, then tried it on your email. It doesn’t even eat. It took the cookies out of spite.",
   },
   {
     name: "Password + texted code",
     safe: false,
-    headline: "He’s in. It took one phone call.",
-    why: "He said he was from your bank and asked for the code you just got. Texted codes beat passwords alone, but you can be talked out of one.",
+    headline: "It’s in. It took one phone call.",
+    why: "It called as “your bank,” sounded lovely, and asked for the code you just got. Texted codes beat passwords alone, but you can be talked out of one.",
   },
   {
     name: "Password + YubiKey",
     safe: true,
     headline: "Locked out. The cookies are safe.",
-    why: "He has your password, but your key is in your pocket. A fake website won’t help him either: the key checks the site’s real address and won’t work on a copy.",
+    why: "It has your password, but the key is in your pocket and it has no fingers. A fake website won’t help it either: the key checks the site’s real address and won’t work on a copy.",
   },
 ];
 
-function Raccoon({ x, y, sad }: { x: number; y: number; sad?: boolean }) {
+function Robot({ x, y, sad }: { x: number; y: number; sad?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <path d="M-38 78c0-34 14-50 38-50s38 16 38 50Z" fill="#69737a" />
-      <path d="M-36-22-30-48-10-34M36-22 30-48 10-34" fill="#4b545b" />
-      <ellipse rx="42" ry="35" fill="#8b969d" />
-      <path d="M-41-4C-26-20-8-12 0-2 8-12 26-20 41-4 36 16 14 16 0 8-14 16-36 16-41-4Z" fill="#23292e" />
-      <ellipse cy="17" rx="17" ry="13" fill="#eef3f4" />
-      <circle cx="-18" cy="0" r="6" fill="#fff" />
-      <circle cx="18" cy="0" r="6" fill="#fff" />
-      <circle cx="-17" cy={sad ? 2 : 0} r="3" fill="#111" />
-      <circle cx="19" cy={sad ? 2 : 0} r="3" fill="#111" />
-      <ellipse cy="11" rx="5" ry="4" fill="#111" />
-      <path d={sad ? "M-7 24Q0 17 7 24" : "M-8 19Q0 28 8 19"} stroke="#111" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <path d="M-30 34h60v46h-60z" fill="#8fa0a8" />
+      <path d="M-14 46h28v16h-28z" fill="#2a3338" />
+      <circle cx="-6" cy="54" r="3" fill="#f0bd55" />
+      <circle cx="6" cy="54" r="3" fill="#ff5a4f" />
+      <path d="M-10 26h20v10h-20z" fill="#5c6a71" />
+      <path d="M0-34v-14" stroke="#5c6a71" strokeWidth="5" />
+      <circle cy="-50" r="7" fill="#ff5a4f" />
+      <path d="M-50-14h12v20h-12zM38-14h12v20h-12z" fill="#5c6a71" />
+      <rect x="-42" y="-34" width="84" height="62" rx="9" fill="#b9c6cc" />
+      <rect x="-33" y="-24" width="66" height="26" rx="6" fill="#20272b" />
+      <circle cx="-16" cy="-11" r="8" fill="#ff5a4f" />
+      <circle cx="16" cy="-11" r="8" fill="#ff5a4f" />
+      <path
+        d={sad ? "M-28-24-6-19V-26H-28ZM28-24 6-19V-26H28Z" : "M-28-20-6-13V-26H-28ZM28-20 6-13V-26H28Z"}
+        fill="#20272b"
+        transform={sad ? "scale(-1 1)" : undefined}
+      />
+      <path d={sad ? "M-16 20Q0 7 16 20" : "M-18 10Q0 26 18 10"} stroke="#20272b" strokeWidth="4" fill="none" strokeLinecap="round" />
     </g>
   );
 }
 
-export function RaccoonTest() {
+export function RobotTest() {
   const [pick, setPick] = useState(0);
   const lock = LOCKS[pick];
 
@@ -111,8 +118,8 @@ export function RaccoonTest() {
     <section className={s.night}>
       <div className={s.nightInner}>
         <div>
-          <h2>Can the raccoon get in?</h2>
-          <p>He already knows your password. Pick a lock and see how he does.</p>
+          <h2>Can the robot get in?</h2>
+          <p>It already knows your password. Pick a lock and see how it does.</p>
           <div className={s.locks} role="group" aria-label="Pick a lock">
             {LOCKS.map((l, i) => (
               <button key={l.name} type="button" aria-pressed={i === pick} onClick={() => setPick(i)}>
@@ -129,7 +136,7 @@ export function RaccoonTest() {
           className={s.house}
           viewBox="0 0 520 400"
           role="img"
-          aria-label={lock.safe ? "A raccoon stuck outside in the snow" : "A raccoon inside the house eating the cookies"}
+          aria-label={lock.safe ? "A robot stuck outside in the snow" : "A robot inside the house, and the cookies are gone"}
         >
           <circle cx="452" cy="62" r="26" fill="#f4e7b8" />
           <path d="M80 46h44v90H80z" fill="#6d1020" />
@@ -142,7 +149,7 @@ export function RaccoonTest() {
           </clipPath>
           <path d="M66 206h166v110H66z" fill="#ffd98a" />
           <g className={s.fade} data-show={!lock.safe} clipPath="url(#yubi-window)">
-            <Raccoon x={132} y={262} />
+            <Robot x={128} y={268} />
           </g>
           <path d="M184 306h40l-5 8h-30z" fill="#f4f8f8" />
           <g className={s.fade} data-show={lock.safe} fill="#a8672f">
@@ -158,8 +165,8 @@ export function RaccoonTest() {
           <circle cx="337" cy="306" r="6" fill="#f0bd55" />
           <path d="M-1000 372Q-300 330 40 354Q290 366 520 354T1600 366V404H-1000Z" fill="#f4f8f8" />
           <g className={s.fade} data-show={lock.safe}>
-            <Raccoon x={456} y={288} sad />
-            <path d="M412 252q44-40 88 0-44-12-88 0Z" fill="#f4f8f8" />
+            <Robot x={456} y={290} sad />
+            <path d="M412 258q44-26 88 0-44-6-88 0Z" fill="#f4f8f8" />
           </g>
         </svg>
       </div>
@@ -317,7 +324,7 @@ export function SetupGuide() {
             })}
           </ul>
           <p className={s.finished} role="status">
-            {finished ? "All done! That raccoon is furious." : ""}
+            {finished ? "All done! Somewhere, a robot is furious." : ""}
           </p>
           <p className={s.small}>Websites move their buttons around. If a name doesn’t match exactly, look for something close.</p>
         </div>

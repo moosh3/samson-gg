@@ -19,10 +19,10 @@
 .signoff {
   font-family: var(--yubi-display), system-ui, sans-serif;
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1;
   text-wrap: balance;
 }
-.root h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+.root h2 { font-size: clamp(2.6rem, 5.6vw, 4.1rem); }
 .root h3 { font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
 .root p { text-wrap: pretty; }
 .root button { font: inherit; cursor: pointer; }
@@ -41,7 +41,7 @@
   gap: 32px;
 }
 .heroText { padding: 96px 0 56px; }
-.hero h1 { font-size: clamp(3.4rem, 9.5vw, 7.2rem); line-height: 0.95; }
+.hero h1 { font-size: clamp(4.4rem, 11vw, 8.4rem); line-height: 1.02; }
 .heroText p { margin-top: 34px; font-size: 1.4rem; max-width: 24em; }
 .heroText .cue { margin-top: 20px; color: #ffdc93; font-weight: 700; min-height: 3.1em; }
 .ornament { position: relative; align-self: start; width: 236px; justify-self: center; transform-origin: 50% 0; animation: sway 6s ease-in-out infinite; }
@@ -103,7 +103,29 @@
 }
 .steps h3 { margin: 10px 0 8px; }
 
-/* raccoon */
+/* the robots */
+.haha { display: inline-block; font-family: var(--yubi-robot), monospace; font-size: 0.42em; letter-spacing: -0.04em; color: var(--red); vertical-align: middle; rotate: -4deg; }
+.prose h2 { margin-bottom: 24px; }
+.after { padding-top: 0; }
+.printout {
+  align-self: center;
+  padding: 30px 28px 26px 52px;
+  font-family: var(--yubi-robot), monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 22px 14px, var(--snow) 6px, transparent 6.5px) 0 0 / 100% 28px,
+    #dfeae0;
+  rotate: 1.5deg;
+}
+.printout h3 { font-size: 1.1rem; }
+.printout ul { list-style: none; margin: 18px 0; padding: 0; }
+.printout li { position: relative; padding: 7px 0 7px 34px; }
+.printout li::before { content: "[x]"; position: absolute; left: 0; letter-spacing: -0.1em; }
+.printout .stuck { color: var(--red); font-weight: 700; }
+.printout .stuck::before { content: "[ ]"; }
+
+/* the break-in */
 .night { background: var(--spruce); color: var(--snow); }
 .nightInner {
   max-width: 1080px;
@@ -175,7 +197,8 @@
 .rule { background: var(--gold); padding: clamp(56px, 9vw, 96px) max(24px, calc((100% - 1032px) / 2)); }
 .rule p { margin-top: 18px; font-size: clamp(1.3rem, 2.6vw, 1.7rem); max-width: 32em; }
 .footer { background: var(--red); color: var(--snow); text-align: center; padding: 64px 24px 88px; }
-.signoff { font-size: clamp(2.6rem, 8vw, 5rem); margin-bottom: 14px; }
+.signoff { font-size: clamp(3.4rem, 9vw, 6rem); margin-bottom: 14px; }
+.footer .ps { margin: 28px auto 0; max-width: 34em; font-size: 1.0625rem; }
 
 @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 @keyframes blink { 0%, 100% { box-shadow: 0 0 0 0 #ffdc9300; } 50% { box-shadow: 0 0 0 9px #ffdc9388; } }
