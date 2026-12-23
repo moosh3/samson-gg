@@ -156,6 +156,15 @@
 .fade { opacity: 0; transition: opacity 0.35s; }
 .fade[data-show="true"] { opacity: 1; }
 
+/* passkeys vs. key */
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 64px; margin-top: 24px; }
+.versus p + p { margin-top: 0; }
+.compare { width: 100%; margin: 44px 0 36px; border-collapse: collapse; text-align: left; }
+.compare th, .compare td { width: 36%; padding: 16px 20px; vertical-align: top; border-bottom: 2px solid var(--ice); }
+.compare tr > :first-child { width: 28%; padding-left: 0; }
+.compare thead th { font-size: 1.3rem; }
+.compare tr > :last-child { background: #fbeccb; }
+
 /* setup */
 .setup { background: var(--ice); }
 .setupInner { max-width: 1080px; margin: 0 auto; padding: clamp(64px, 10vw, 112px) 24px; }
@@ -208,7 +217,16 @@
   .heroText { padding: 68px 0 0; text-align: center; }
   .heroText p { margin-inline: auto; margin-top: 24px; font-size: 1.25rem; }
   .ornament { width: 172px; margin-bottom: 28px; }
-  .split, .steps, .nightInner { grid-template-columns: 1fr; }
+  .split, .steps, .versus, .nightInner { grid-template-columns: 1fr; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare tbody, .compare tr, .compare tbody th, .compare tbody td { display: block; }
+  .compare tr { margin-bottom: 30px; }
+  .compare tbody tr > * { width: 100%; padding: 10px 14px; border: 0; }
+  .compare tr > :first-child { width: 100%; padding-bottom: 4px; }
+  .compare tbody th { padding-left: 0; font-size: 1.25rem; }
+  .compare tbody td { padding-left: 14px; }
+  .compare td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: 700; color: var(--red); }
+
   /* Keep the house right under the buttons, with the verdict written in the snow. */
   .nightInner { gap: 0; }
   .nightInner > div { display: contents; }

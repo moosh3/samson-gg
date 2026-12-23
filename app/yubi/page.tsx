@@ -28,6 +28,39 @@ const robotChores = [
   "Guess “Fluffy123” (first try)",
 ];
 
+const comparison = [
+  {
+    row: "Fooled by fake websites?",
+    apple: "No.",
+    key: "No. It’s a tie.",
+  },
+  {
+    row: "Where does it live?",
+    apple: "In your Apple account, copied to all your Apple devices.",
+    key: "On your keyring. There’s one, and it can’t be copied.",
+  },
+  {
+    row: "How would a thief get it?",
+    apple: "Steal your phone and know its passcode, and they may get every passkey you have.",
+    key: "Steal the key, and they still need its PIN or your password.",
+  },
+  {
+    row: "Phone dead, lost or in a lake?",
+    apple: "You’ll need another Apple device, or a new one.",
+    key: "Still works. It never needed your phone.",
+  },
+  {
+    row: "On somebody else’s computer?",
+    apple: "Usually works, by scanning a code with your iPhone.",
+    key: "Plug it in and touch it.",
+  },
+  {
+    row: "Easy to lose?",
+    apple: "No. This is where Apple wins.",
+    key: "Yes, it’s tiny. Hence the backup codes.",
+  },
+];
+
 const questions = [
   {
     q: "What if I lose it?",
@@ -135,6 +168,42 @@ export default function YubiPage() {
             </p>
           </li>
         </ol>
+      </section>
+
+      <section className={`${s.section} ${s.after}`}>
+        <h2>Can’t I just use Apple passkeys?</h2>
+        <div className={`${s.prose} ${s.versus}`}>
+          <p>
+            For most things, yes, and you should! When your iPhone offers to save a passkey, say yes.
+            It’s much better than a password.
+          </p>
+          <p>
+            But that puts all your keys in one place: your Apple account. Your YubiKey lives somewhere
+            else entirely, so one bad day can’t take everything.
+          </p>
+        </div>
+        <table className={s.compare}>
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">Apple passkey</th>
+              <th scope="col">YubiKey</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.map(({ row, apple, key }) => (
+              <tr key={row}>
+                <th scope="row">{row}</th>
+                <td data-label="Apple passkey">{apple}</td>
+                <td data-label="YubiKey">{key}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className={s.lede}>
+          <strong>So use both.</strong> Passkeys for the everyday stuff, and your YubiKey for the few
+          accounts that would ruin your week, starting with your email.
+        </p>
       </section>
 
       <SetupGuide />
