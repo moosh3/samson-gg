@@ -107,6 +107,49 @@ const comparison = [
   },
 ];
 
+// Steps checked against FTC, USAGov, SSA, IRS and Login.gov in December 2026.
+const extras: { when: string; title: string; text: string; links?: [string, string][] }[] = [
+  {
+    when: "Tonight",
+    title: "Pick a family password",
+    text: "One weird word, chosen at dinner, never texted or emailed. If somebody calls in a panic and needs money, ask for the word. No word, no money, even if it sounds exactly like one of us.",
+  },
+  {
+    when: "Tonight",
+    title: "Stop making up your own passwords",
+    text: "When your phone or computer offers to create and save a password, let it. Every site gets a different one, so one leak stays one leak. While you’re there, turn on automatic updates.",
+  },
+  {
+    when: "This week",
+    title: "Freeze your credit",
+    text: "This makes it much harder for anyone to open a card or loan in your name. It’s free, it doesn’t affect your score, and your current cards keep working. You have to do it at all three companies. They may try to sell you something, and you can ignore that. Need a loan later? Unfreezing online takes an hour at most.",
+    links: [
+      ["Equifax", "https://www.equifax.com/personal/credit-report-services/credit-freeze/"],
+      ["Experian", "https://www.experian.com/help/credit-freeze/"],
+      ["TransUnion", "https://www.transunion.com/credit-freeze"],
+    ],
+  },
+  {
+    when: "This week",
+    title: "Lock your phone number",
+    text: "Thieves can talk a phone company into moving your number to their phone, and then your texted codes go to them. The lock is free, but you have to turn it on in your carrier’s app. On Verizon, turn on Number Lock and SIM Protection. On AT&T, it’s Wireless Account Lock. On T-Mobile, turn on SIM Protection and Port Out Protection.",
+  },
+  {
+    when: "This week",
+    title: "Claim your Social Security account",
+    text: "Set it up before somebody else tries to. Choose Login.gov when it asks, because Login.gov works with your YubiKey. Then check that the earnings listed are really yours.",
+    links: [["Social Security", "https://www.ssa.gov/myaccount/"]],
+  },
+  {
+    when: "Mid-January",
+    title: "Get a tax PIN from the IRS",
+    text: "It stops somebody else from filing a tax return as you and taking your refund. The online tool is closed until mid-January, so put it on your calendar. You’ll need a new PIN every year, and the IRS will never call, text or email to ask for it.",
+    links: [
+      ["IRS", "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin"],
+    ],
+  },
+];
+
 const questions = [
   {
     q: "What if I lose it?",
@@ -285,7 +328,35 @@ export default function YubiPage() {
 
       <SetupGuide />
 
-      <section className={s.section}>
+      <section className={s.section} id="more">
+        <h2>What else can I do?</h2>
+        <p className={s.lede}>
+          Your key protects your accounts. These protect your name, your number and your money. All
+          of them are free.
+        </p>
+        <ol className={s.extras}>
+          {extras.map(({ when, title, text, links }) => (
+            <li key={title}>
+              <p className={s.due}>{when}</p>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                {links && (
+                  <p className={s.links}>
+                    {links.map(([name, href]) => (
+                      <a key={name} href={href} target="_blank" rel="noreferrer">
+                        {name}
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={`${s.section} ${s.after}`}>
         <h2>Good questions</h2>
         <div className={s.faq}>
           {questions.map(({ q, a }) => (

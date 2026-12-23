@@ -226,6 +226,15 @@
 .finished { min-height: 1.6em; margin-top: 18px; font-weight: 700; font-size: 1.3rem; color: var(--red); }
 .guide .small { margin-top: 6px; font-size: 1rem; color: #4a5c55; }
 
+/* what else */
+.extras { list-style: none; margin: 44px 0 0; padding: 0; }
+.extras li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 40px; padding: 28px 0; border-top: 2px solid var(--ice); }
+.extras h3 { font-size: 1.6rem; }
+.extras div > p { margin-top: 8px; max-width: 40em; }
+.due { font-weight: 700; color: var(--red); padding-top: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.links a { padding: 8px 0; color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
 /* questions */
 .faq { margin-top: 32px; }
 .faq details { border-bottom: 2px solid var(--ice); }
@@ -251,7 +260,7 @@
   .ornament { width: 172px; margin-bottom: 28px; }
   .futureInner { gap: 40px; }
   .eye { position: static; width: 190px; justify-self: center; }
-  .split, .steps, .futureInner, .versus, .nightInner { grid-template-columns: 1fr; }
+  .split, .steps, .futureInner, .extras li, .versus, .nightInner { grid-template-columns: 1fr; }
   .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .compare tbody, .compare tr, .compare tbody th, .compare tbody td { display: block; }
   .compare tr { margin-bottom: 30px; }
