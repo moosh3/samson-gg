@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const questions = [
   {
     q: "What if I lose it?",
-    a: "Sign in with your spare key or a backup code, then remove the lost key from your account’s security settings. Your key doesn’t have your name or your accounts written on it, so whoever finds it can’t do much with it.",
+    a: "Don’t panic. Sign in with one of the backup codes you printed, then remove the lost key from your account’s security settings. Your key doesn’t have your name or your accounts written on it, so whoever finds it can’t do much with it.",
   },
   {
     q: "What if I forget the PIN?",

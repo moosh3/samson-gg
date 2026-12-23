@@ -139,8 +139,10 @@
 .setup { background: var(--ice); }
 .setupInner { max-width: 1080px; margin: 0 auto; padding: clamp(64px, 10vw, 112px) 24px; }
 .lede { margin-top: 16px; font-size: 1.3rem; max-width: 34em; }
-.before { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; margin: 36px 0 48px; }
-.before strong { display: block; }
+.backup { margin: 36px 0 28px; padding: clamp(22px, 4vw, 36px); background: var(--red); color: var(--snow); border-radius: 20px; }
+.backup h3 { font-size: 1.6rem; }
+.backup p { margin-top: 10px; max-width: 42em; }
+.pin { margin-bottom: 44px; max-width: 42em; }
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 .tabs button {
   min-height: 52px;
@@ -184,7 +186,7 @@
   .heroText { padding: 68px 0 0; text-align: center; }
   .heroText p { margin-inline: auto; margin-top: 24px; font-size: 1.25rem; }
   .ornament { width: 172px; margin-bottom: 28px; }
-  .split, .steps, .nightInner, .before { grid-template-columns: 1fr; }
+  .split, .steps, .nightInner { grid-template-columns: 1fr; }
   /* Keep the house right under the buttons, with the verdict written in the snow. */
   .nightInner { gap: 0; }
   .nightInner > div { display: contents; }

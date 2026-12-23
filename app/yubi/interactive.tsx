@@ -181,21 +181,7 @@ const GUIDES: Guide[] = [
       "Choose Passkeys and security keys, then Use a security key.",
       "Plug in your key and touch it when it blinks.",
       "Give it a name you’ll recognize, like “Christmas key.”",
-      "Back in 2-Step Verification, find Backup codes. Print them and put them somewhere safe.",
-    ],
-  },
-  {
-    name: "Apple",
-    note: "Apple makes you add two keys. If you only have one, skip this and do Google or Microsoft. Your iPhone, iPad and Mac also need to be reasonably up to date (iOS 16.3 or macOS 13.2, or newer), and iCloud for Windows won’t work afterward.",
-    href: "https://support.apple.com/en-us/102637",
-    link: "Read Apple’s instructions",
-    steps: [
-      "Have both keys next to you.",
-      "On your iPhone, open Settings and tap your name.",
-      "Tap Sign-In & Security, then Two-Factor Authentication.",
-      "Tap Security Keys, then add your first key by following the screen.",
-      "Add the second key the same way.",
-      "Keep the second key at home, away from the first one.",
+      "Back in 2-Step Verification, find Backup codes and print them. Don’t skip this one!",
     ],
   },
   {
@@ -210,7 +196,21 @@ const GUIDES: Guide[] = [
       "Choose Face, fingerprint, PIN, or security key.",
       "If it offers to save to your computer, pick Security key instead.",
       "Plug in your key, enter or create its PIN, and touch it.",
-      "Check that your phone number or another email is listed as a second way in.",
+      "Back in the advanced security options, find Recovery code, make a new one and print it. Don’t skip this one!",
+    ],
+  },
+  {
+    name: "Apple",
+    note: "Skip this one for now. Apple only allows it if you have two keys, and you have one. If you ever buy a second, here’s how. Your iPhone, iPad and Mac need to be reasonably up to date (iOS 16.3 or macOS 13.2, or newer), and iCloud for Windows won’t work afterward.",
+    href: "https://support.apple.com/en-us/102637",
+    link: "Read Apple’s instructions",
+    steps: [
+      "Have both keys next to you.",
+      "On your iPhone, open Settings and tap your name.",
+      "Tap Sign-In & Security, then Two-Factor Authentication.",
+      "Tap Security Keys, then add your first key by following the screen.",
+      "Add the second key the same way.",
+      "Keep the second key at home, away from the first one.",
     ],
   },
   {
@@ -220,7 +220,7 @@ const GUIDES: Guide[] = [
       "Sign in and look for Settings, then Security.",
       "Look for the words “security key,” “passkey,” or “two-factor.”",
       "Choose to add a security key, then follow the screen.",
-      "Save the backup codes if the site gives you some.",
+      "Print the backup codes if the site gives you some. If it doesn’t, keep your phone number on the account as a second way in.",
     ],
   },
 ];
@@ -276,16 +276,18 @@ export function SetupGuide() {
           Start with your email. Whoever has your email can reset the password on almost everything
           else.
         </p>
-        <div className={s.before}>
+        <div className={s.backup}>
+          <h3>You have one key, so print your backup codes</h3>
           <p>
-            <strong>Your key might ask you to make up a PIN.</strong> It belongs to the key, not to a
-            website. Write it down and keep it at home, away from the key.
-          </p>
-          <p>
-            <strong>Always keep a second way in.</strong> A spare key or printed backup codes means a
-            lost key is annoying, not a disaster.
+            Backup codes are one-time passwords that let you in if your key is lost. Print them the
+            same day you set up your key, and keep the paper at home with your passport and other
+            important things. Never read one to anybody who calls you.
           </p>
         </div>
+        <p className={s.pin}>
+          <strong>Your key might ask you to make up a PIN.</strong> It belongs to the key, not to a
+          website. Write it down and keep it with your backup codes, not with the key.
+        </p>
 
         <div className={s.tabs} role="group" aria-label="Pick an account">
           {GUIDES.map((g, i) => (
