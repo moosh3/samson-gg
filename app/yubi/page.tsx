@@ -12,12 +12,14 @@ const title = "You got a YubiKey!";
 const description = "What it is, how to use it, and why the robots can’t.";
 
 export const metadata: Metadata = {
+  // Link previews need absolute image URLs.
+  metadataBase: new URL("https://www.samson.gg"),
   title,
   description,
   // Family page: reachable by link, kept out of search results.
   robots: { index: false, follow: false },
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary", title, description },
+  openGraph: { title, description, type: "website", url: "/yubi" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 const robotChores = [
