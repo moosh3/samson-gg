@@ -12,7 +12,7 @@
   font-family: var(--yubi-body), system-ui, sans-serif;
   font-size: 1.1875rem;
   line-height: 1.55;
-  overflow: hidden;
+  overflow: clip; /* not hidden: the eye is sticky */
 }
 .root h1,
 .root h2,
@@ -124,16 +124,36 @@
 .printout .stuck { color: var(--red); font-weight: 700; }
 .printout .stuck::before { content: "[ ]"; }
 
-/* real news, laid out like a front page */
-.news { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 36px 0 40px; border-bottom: 2px solid var(--ink); }
-.news article { padding: 22px 0 28px; border-top: 2px solid var(--ink); }
-.news article:first-child { grid-column: 1 / -1; border-top-width: 6px; }
-.news h3 { margin: 4px 0 10px; font-family: var(--yubi-display), serif; font-size: 2rem; font-weight: 400; line-height: 1.08; text-wrap: balance; }
-.news article:first-child h3 { font-size: clamp(2.3rem, 5vw, 3.6rem); }
-.news article > p { max-width: 38em; }
-.news .when { font-size: 1.0625rem; font-weight: 700; color: var(--red); }
-.news a, .lede a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.news a { display: inline-block; margin-top: 8px; padding: 6px 0; font-size: 1.0625rem; }
+/* the lights go out: real news, watched by the thing itself */
+.future { background: #0a0b0d; color: #e9eeee; }
+.futureInner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(72px, 12vw, 144px) 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 72px;
+}
+.eye {
+  position: sticky;
+  top: calc(50vh - 150px);
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d6 0 3%, #ffb199 5%, #ff3b2f 12%, #a80f12 27%, #3a0507 46%, #100304 62%, #1a1d20 63% 67%, #0a0b0d 68%);
+  animation: watch 5s ease-in-out infinite;
+}
+.future h2 { font-size: clamp(3.2rem, 8.5vw, 6.6rem); }
+.news { list-style: none; margin: clamp(56px, 9vw, 96px) 0 0; padding: 0; display: grid; gap: clamp(56px, 8vw, 84px); }
+.news h3 { margin: 6px 0 12px; font-family: var(--yubi-display), serif; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+.news li > p { max-width: 34em; }
+.news .when { font-family: var(--yubi-robot), monospace; font-size: 0.9375rem; color: #ff6a5f; }
+.news a { display: inline-block; margin-top: 6px; padding: 6px 0; font-size: 1.0625rem; color: #aab6b8; text-decoration: underline; text-underline-offset: 4px; }
+.news a:hover { color: #fff; }
+.news .next h3 { font-size: clamp(2.8rem, 6.5vw, 4.8rem); color: #ff6a5f; }
+.news .next p:last-child { font-size: 1.45rem; }
+.prose a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 /* the break-in */
 .night { background: var(--spruce); color: var(--snow); }
@@ -221,6 +241,7 @@
 
 @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 @keyframes blink { 0%, 100% { box-shadow: 0 0 0 0 #ffdc9300; } 50% { box-shadow: 0 0 0 9px #ffdc9388; } }
+@keyframes watch { 0%, 100% { box-shadow: 0 0 60px 0 #ff2a1f30; } 50% { box-shadow: 0 0 130px 24px #ff2a1f66; } }
 @keyframes fall { to { transform: translate(40px, 1000px); } }
 
 @media (max-width: 760px) {
@@ -228,7 +249,9 @@
   .heroText { padding: 68px 0 0; text-align: center; }
   .heroText p { margin-inline: auto; margin-top: 24px; font-size: 1.25rem; }
   .ornament { width: 172px; margin-bottom: 28px; }
-  .split, .steps, .news, .versus, .nightInner { grid-template-columns: 1fr; }
+  .futureInner { gap: 40px; }
+  .eye { position: static; width: 190px; justify-self: center; }
+  .split, .steps, .futureInner, .versus, .nightInner { grid-template-columns: 1fr; }
   .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .compare tbody, .compare tr, .compare tbody th, .compare tbody td { display: block; }
   .compare tr { margin-bottom: 30px; }
@@ -245,7 +268,7 @@
   .verdict { order: 2; min-height: 14.5em; margin: 0 -24px; padding: 20px 24px 0; background: var(--snow); color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ornament, .gold { animation: none; }
+  .ornament, .gold, .eye { animation: none; }
   .snow { display: none; }
   .fade, .lights i { transition: none; }
 }

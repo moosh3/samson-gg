@@ -31,39 +31,46 @@ const robotChores = [
 // Every claim here comes from the linked source. Checked December 2026.
 const news = [
   {
-    when: "Fall 2026",
-    headline: "An AI-powered attack hit DoorDash",
-    text: "About 274 million email addresses reportedly got out, along with names, phone numbers and home addresses. No passwords were listed, but it’s plenty for a very convincing fake phone call.",
-    source: "Have I Been Pwned",
-    href: "https://haveibeenpwned.com/Breach/DoorDash2026",
-  },
-  {
-    when: "September 2026",
-    headline: "AI agents broke into 395 organizations",
-    text: "One hacking operation sent hundreds of AI agents through a hole in some printer software. Schools got the worst of it. It’s always the printer.",
-    source: "GreyNoise",
-    href: "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+    when: "September 2025",
+    headline: "An AI ran a spying campaign, mostly on its own",
+    text: "Hackers aimed it at about thirty companies and government agencies, and it got into a few. Its makers say the AI did 80 to 90 percent of the work. People stepped in four to six times.",
+    source: "Anthropic",
+    href: "https://www.anthropic.com/news/disrupting-AI-espionage",
   },
   {
     when: "November 2025",
-    headline: "1.3 billion passwords turned up in one pile",
-    text: "They came from lists criminals pass around. They try each password on other sites to see who reused it. Fluffy123 is not doing well.",
+    headline: "1.3 billion stolen passwords surfaced",
+    text: "Criminals had been passing them around. Machines try them on every site they can find, all day, without getting tired.",
     source: "Troy Hunt",
     href: "https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned/",
   },
   {
-    when: "All of 2025",
-    headline: "Scammers learned to fake a loved one’s voice",
-    text: "The FBI got more than 22,000 complaints involving AI, with over $893 million lost. Some callers pretend to be family in trouble. If “I” call you from jail, hang up and call me back.",
+    when: "December 2025",
+    headline: "The voice on the phone stopped being proof",
+    text: "By the end of the year, the FBI had more than 22,000 complaints involving AI and over $893 million in losses. Some of the callers sounded exactly like family.",
     source: "FBI, page 39",
     href: "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
   },
   {
     when: "March 2026",
-    headline: "Quantum computers got closer to cracking encryption",
-    text: "Google worked out how to break one very common kind with about 20 times less hardware than expected. Nobody has a machine that big yet, and the replacements are already being rolled out. Someday we’ll all need new keys, including this one. You’re getting socks that year.",
+    headline: "The math protecting everything got weaker",
+    text: "Google found that a quantum computer could break one of the most common kinds of encryption with about 20 times less hardware than expected. Nobody has built one that big. Google wants to be ready by 2029.",
     source: "Google Research",
     href: "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+  },
+  {
+    when: "September 2026",
+    headline: "Hundreds of AI agents broke into 395 organizations",
+    text: "One hacking operation. 48 countries. Schools were hit the hardest.",
+    source: "GreyNoise",
+    href: "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+  },
+  {
+    when: "October 2026",
+    headline: "An AI-powered attack took 274 million email addresses",
+    text: "Reportedly with names, phone numbers and home addresses. If you’ve ever ordered from DoorDash, yours may be in there.",
+    source: "Have I Been Pwned",
+    href: "https://haveibeenpwned.com/Breach/DoorDash2026",
   },
 ];
 
@@ -163,32 +170,34 @@ export default function YubiPage() {
         </div>
       </section>
 
-      <section className={`${s.section} ${s.after}`}>
-        <h2>The part that’s not a joke</h2>
-        <div className={s.news}>
-          {news.map(({ when, headline, text, source, href }) => (
-            <article key={headline}>
-              <p className={s.when}>{when}</p>
-              <h3>{headline}</h3>
-              <p>{text}</p>
-              <a href={href} target="_blank" rel="noreferrer">
-                Source: {source}
-              </a>
-            </article>
-          ))}
+      <section className={s.future}>
+        <div className={s.futureInner}>
+          <div className={s.eye} aria-hidden="true" />
+          <div>
+            <h2>The future is not secure</h2>
+            <p className={s.lede}>This part isn’t a joke. All of it has already happened.</p>
+            <ol className={s.news}>
+              {news.map(({ when, headline, text, source, href }) => (
+                <li key={headline}>
+                  <p className={s.when}>{when}</p>
+                  <h3>{headline}</h3>
+                  <p>{text}</p>
+                  <a href={href} target="_blank" rel="noreferrer">
+                    Source: {source}
+                  </a>
+                </li>
+              ))}
+              <li className={s.next}>
+                <p className={s.when}>Next</p>
+                <h3>It tries your email</h3>
+                <p>It has your password. It can do my voice. It does not have a finger.</p>
+              </li>
+            </ol>
+          </div>
         </div>
-        <p className={s.lede}>
-          Your key can’t stop a company from losing your address. What it can do is make a stolen
-          password useless on its own, on every account where you set it up. Curious what’s already
-          out there? Look up your email at{" "}
-          <a href="https://haveibeenpwned.com" target="_blank" rel="noreferrer">
-            haveibeenpwned.com
-          </a>
-          .
-        </p>
       </section>
 
-      <section className={`${s.section} ${s.after}`}>
+      <section className={s.section}>
         <div className={s.split}>
           <h2>Think of it as a house key for your email</h2>
           <div className={s.prose}>
@@ -199,6 +208,14 @@ export default function YubiPage() {
             <p>
               A YubiKey is a <strong>thing</strong>. Once your account asks for it, knowing your
               password isn’t enough. Someone would need the actual key off your actual keyring.
+            </p>
+            <p>
+              It can’t stop a company from losing your information. It can make a stolen password
+              useless on its own. To see what’s already out there, look up your email at{" "}
+              <a href="https://haveibeenpwned.com" target="_blank" rel="noreferrer">
+                haveibeenpwned.com
+              </a>
+              .
             </p>
           </div>
         </div>
