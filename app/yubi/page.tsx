@@ -9,7 +9,7 @@ const body = Figtree({ subsets: ["latin"], variable: "--yubi-body" });
 const robot = Martian_Mono({ subsets: ["latin"], variable: "--yubi-robot" });
 
 const title = "You got a YubiKey!";
-const description = "What it is, how to use it, and why the robots can’t.";
+const description = "What it is and how to set it up.";
 
 export const metadata: Metadata = {
   // Link previews need absolute image URLs.
@@ -24,10 +24,9 @@ export const metadata: Metadata = {
 
 const robotChores = [
   "Read the entire internet",
-  "Recover from reading the entire internet",
-  "Write a flawless email from your bank",
+  "Write a convincing email from your bank",
   "Learn to sound like Alec",
-  "Guess “Fluffy123” (first try)",
+  "Guess “Fluffy123”",
 ];
 
 // Every claim here comes from the linked source. Checked December 2026.
@@ -35,77 +34,73 @@ const news = [
   {
     when: "September 2025",
     headline: "An AI ran a spying campaign, mostly on its own",
-    text: "Hackers aimed it at about thirty companies and government agencies, and it got into a few. Its makers say the AI did 80 to 90 percent of the work. People stepped in four to six times.",
+    text: "Hackers used it against about thirty companies and government agencies and got into a few. Anthropic, which makes the AI, says it did 80 to 90 percent of the work.",
     source: "Anthropic",
     href: "https://www.anthropic.com/news/disrupting-AI-espionage",
   },
   {
     when: "November 2025",
     headline: "1.3 billion stolen passwords surfaced",
-    text: "Criminals had been passing them around. Machines try them on every site they can find, all day, without getting tired.",
+    text: "They came from lists that criminals trade. Hackers run those lists against other sites to find people who reuse passwords.",
     source: "Troy Hunt",
     href: "https://www.troyhunt.com/2-billion-email-addresses-were-exposed-and-we-indexed-them-all-in-have-i-been-pwned/",
   },
   {
-    when: "December 2025",
-    headline: "The voice on the phone stopped being proof",
-    text: "By the end of the year, the FBI had more than 22,000 complaints involving AI and over $893 million in losses. Some of the callers sounded exactly like family.",
+    when: "2025",
+    headline: "Scammers started cloning people’s voices",
+    text: "The FBI got more than 22,000 complaints involving AI in 2025, with over $893 million lost. Some of the callers used a cloned voice to pretend to be a relative in trouble.",
     source: "FBI, page 39",
     href: "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
   },
   {
     when: "March 2026",
-    headline: "The math protecting everything got weaker",
-    text: "Google found that a quantum computer could break one of the most common kinds of encryption with about 20 times less hardware than expected. Nobody has built one that big. Google wants to be ready by 2029.",
+    headline: "Quantum computers got closer to breaking encryption",
+    text: "Google found that breaking one of the most common kinds would take about 20 times less hardware than expected. Nobody has built a computer that big yet. Google plans to move to stronger encryption by 2029.",
     source: "Google Research",
     href: "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
   },
   {
     when: "September 2026",
     headline: "Hundreds of AI agents broke into 395 organizations",
-    text: "One hacking operation. 48 countries. Schools were hit the hardest.",
+    text: "It was one hacking operation, in 48 countries. Schools were hit the most.",
     source: "GreyNoise",
     href: "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
   },
   {
     when: "October 2026",
     headline: "An AI-powered attack took 274 million email addresses",
-    text: "Reportedly with names, phone numbers and home addresses. If you’ve ever ordered from DoorDash, yours may be in there.",
+    text: "They reportedly came from DoorDash, along with names, phone numbers and home addresses. If you’ve ordered from them, yours could be in there.",
     source: "Have I Been Pwned",
     href: "https://haveibeenpwned.com/Breach/DoorDash2026",
   },
 ];
 
 const comparison = [
+  { row: "Can a fake website trick it?", apple: "No.", key: "No." },
   {
-    row: "Fooled by fake websites?",
+    row: "Where is it?",
+    apple: "In your Apple account, on all your Apple devices.",
+    key: "On the key. It can’t be copied off.",
+  },
+  {
+    row: "What would a thief need?",
+    apple: "Your phone and its passcode. That could get them all of your passkeys.",
+    key: "The key, plus its PIN or your password.",
+  },
+  {
+    row: "What if you lose your phone?",
+    apple: "You’ll need another Apple device.",
+    key: "It still works.",
+  },
+  {
+    row: "Does it work on someone else’s computer?",
+    apple: "Usually. You scan a code with your iPhone.",
+    key: "Yes. Plug it in and touch it.",
+  },
+  {
+    row: "Is it easy to lose?",
     apple: "No.",
-    key: "No. It’s a tie.",
-  },
-  {
-    row: "Where does it live?",
-    apple: "In your Apple account, copied to all your Apple devices.",
-    key: "On your keyring. There’s one, and it can’t be copied.",
-  },
-  {
-    row: "How would a thief get it?",
-    apple: "Steal your phone and know its passcode, and they may get every passkey you have.",
-    key: "Steal the key, and they still need its PIN or your password.",
-  },
-  {
-    row: "Phone dead, lost or in a lake?",
-    apple: "You’ll need another Apple device, or a new one.",
-    key: "Still works. It never needed your phone.",
-  },
-  {
-    row: "On somebody else’s computer?",
-    apple: "Usually works, by scanning a code with your iPhone.",
-    key: "Plug it in and touch it.",
-  },
-  {
-    row: "Easy to lose?",
-    apple: "No. This is where Apple wins.",
-    key: "Yes, it’s tiny. Hence the backup codes.",
+    key: "Yes, so print your backup codes.",
   },
 ];
 
@@ -114,12 +109,12 @@ const extras: { when: string; title: string; text: string; links?: [string, stri
   {
     when: "Tonight",
     title: "Pick a family password",
-    text: "One weird word, chosen at dinner, never texted or emailed. If somebody calls in a panic and needs money, ask for the word. No word, no money, even if it sounds exactly like one of us.",
+    text: "Pick one word together, and don’t text or email it. If somebody calls in a panic asking for money, ask for the word, even if it sounds like one of us.",
   },
   {
     when: "Tonight",
-    title: "Stop making up your own passwords",
-    text: "Let a password manager do it. Every site gets a different one, so one leak stays one leak. The one built into your phone is a fine place to start. If you want one that works the same on everything you own, Bitwarden has a free plan and 1Password is paid. Both can be locked with your YubiKey. The one password you do have to remember goes on paper, with your backup codes.",
+    title: "Use a password manager",
+    text: "It makes a different password for every site and remembers them for you, so one leak doesn’t get somebody into everything. The one built into your phone is fine. Bitwarden (free) and 1Password (paid) work on any kind of device, and you can lock either one with your YubiKey. Write your main password down and keep it with your backup codes.",
     links: [
       ["Bitwarden", "https://bitwarden.com"],
       ["1Password", "https://1password.com"],
@@ -128,7 +123,7 @@ const extras: { when: string; title: string; text: string; links?: [string, stri
   {
     when: "This week",
     title: "Freeze your credit",
-    text: "This makes it much harder for anyone to open a card or loan in your name. It’s free, it doesn’t affect your score, and your current cards keep working. You have to do it at all three companies. They may try to sell you something, and you can ignore that. Need a loan later? Unfreezing online takes an hour at most.",
+    text: "This makes it a lot harder for someone to open a card or loan in your name. It’s free, it doesn’t affect your score, and your current cards still work. You have to do it with all three companies, and you can skip anything they try to sell you. If you need a loan later, you can unfreeze it online, which takes an hour at most.",
     links: [
       ["Equifax", "https://www.equifax.com/personal/credit-report-services/credit-freeze/"],
       ["Experian", "https://www.experian.com/help/credit-freeze/"],
@@ -138,18 +133,18 @@ const extras: { when: string; title: string; text: string; links?: [string, stri
   {
     when: "This week",
     title: "Lock your phone number",
-    text: "Thieves can talk a phone company into moving your number to their phone, and then your texted codes go to them. The lock is free, but you have to turn it on in your carrier’s app. On Verizon, turn on Number Lock and SIM Protection. On AT&T, it’s Wireless Account Lock. On T-Mobile, turn on SIM Protection and Port Out Protection.",
+    text: "Scammers can get a phone company to move your number to their phone, and then they get your texted codes. You can turn on a free lock in your carrier’s app. Verizon has Number Lock and SIM Protection, AT&T has Wireless Account Lock, and T-Mobile has SIM Protection and Port Out Protection. If there are two, turn on both.",
   },
   {
     when: "This week",
     title: "Claim your Social Security account",
-    text: "Set it up before somebody else tries to. Choose Login.gov when it asks, because Login.gov works with your YubiKey. Then check that the earnings listed are really yours.",
+    text: "Make your account before somebody else does. Sign up through Login.gov, which works with your YubiKey, and check that the earnings listed look right.",
     links: [["Social Security", "https://www.ssa.gov/myaccount/"]],
   },
   {
     when: "Mid-January",
     title: "Get a tax PIN from the IRS",
-    text: "It stops somebody else from filing a tax return as you and taking your refund. The online tool is closed until mid-January, so put it on your calendar. You’ll need a new PIN every year, and the IRS will never call, text or email to ask for it.",
+    text: "This keeps somebody else from filing a tax return in your name. The online tool is closed until mid-January. You get a new PIN every year, and the IRS won’t call, text or email to ask for it.",
     links: [
       ["IRS", "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin"],
     ],
@@ -159,27 +154,24 @@ const extras: { when: string; title: string; text: string; links?: [string, stri
 const questions = [
   {
     q: "What if I lose it?",
-    a: "Don’t panic. Sign in with one of the backup codes you printed, then remove the lost key from your account’s security settings. Your key doesn’t have your name or your accounts written on it, so whoever finds it can’t do much with it.",
+    a: "Sign in with one of your backup codes, then remove the lost key in your account’s security settings. The key doesn’t have your name or accounts on it, so it isn’t much use to whoever finds it.",
   },
   {
     q: "What if I forget the PIN?",
-    a: "You get 8 wrong guesses in a row, then the key locks. A locked key can be erased and used again, but you’ll have to add it back to each account. If you’re on guess five, stop and call me.",
+    a: "After 8 wrong guesses in a row, the key locks. You can erase it and use it again, but you’d have to add it back to every account. Call me before you run out of guesses.",
   },
   {
     q: "Is the gold part a fingerprint reader?",
-    a: "On most YubiKeys, no. It only checks that a person is there touching it, so any finger works. Yes, you can use your nose.",
+    a: "On most YubiKeys, no. It just checks that somebody is touching it.",
   },
-  {
-    q: "Does it need charging?",
-    a: "Never. There’s no battery. It gets the tiny bit of power it needs from your computer or phone.",
-  },
+  { q: "Does it need charging?", a: "No, there’s no battery." },
   {
     q: "What if it goes through the wash?",
-    a: "It’s probably fine, they’re tough. Let it dry completely before you plug it in.",
+    a: "It’s probably fine. Let it dry completely before you plug it in.",
   },
   {
-    q: "Will I need it every single time?",
-    a: "Usually not. Most sites remember your own phone and computer, and ask for the key when you sign in somewhere new.",
+    q: "Will I need it every time?",
+    a: "Usually not. Most sites remember your phone and computer, and only ask for the key when you sign in somewhere new.",
   },
 ];
 
@@ -191,14 +183,15 @@ export default function YubiPage() {
 
       <section className={`${s.section} ${s.split}`}>
         <div className={s.prose}>
-          <h2>The robots know your password</h2>
+          <h2>Why I got you this</h2>
           <p>
-            Rogue AI is attacking everything now. Your email, your bank, possibly your fridge.
-            Experts say to stay calm and give your loved ones a small piece of plastic.
+            AI has made hacking a lot easier, and people are using it to go after pretty much
+            everything. I don’t want anybody
+            getting into your email, so everyone gets one of these.
           </p>
           <p>
-            Here’s why that works. Your key does nothing until somebody touches it. AI has read every
-            book ever written about fingers, and it <strong>still does not have one</strong>.
+            It works because somebody has to physically touch the key to sign in. AI can guess your
+            password, but it can’t press a button on your keychain.
           </p>
         </div>
         <div className={s.printout}>
@@ -215,7 +208,6 @@ export default function YubiPage() {
               Grow a finger
             </li>
           </ul>
-          <p>Status: blocked. Requested a finger. Request denied.</p>
         </div>
       </section>
 
@@ -224,7 +216,7 @@ export default function YubiPage() {
           <div className={s.eye} aria-hidden="true" />
           <div>
             <h2>The future is not secure</h2>
-            <p className={s.lede}>This part isn’t a joke. All of it has already happened.</p>
+            <p className={s.lede}>All of this is real, and it’s from about the last year.</p>
             <ol className={s.news}>
               {news.map(({ when, headline, text, source, href }) => (
                 <li key={headline}>
@@ -238,8 +230,8 @@ export default function YubiPage() {
               ))}
               <li className={s.next}>
                 <p className={s.when}>Next</p>
-                <h3>It tries your email</h3>
-                <p>It has your password. It can do my voice. It does not have a finger.</p>
+                <h3>Probably your email</h3>
+                <p>Which is why you have a key now.</p>
               </li>
             </ol>
           </div>
@@ -248,19 +240,16 @@ export default function YubiPage() {
 
       <section className={s.section}>
         <div className={s.split}>
-          <h2>Think of it as a house key for your email</h2>
+          <h2>What it does</h2>
           <div className={s.prose}>
             <p>
-              A password is a secret, and secrets get out. Companies leak them. Fake websites trick
-              people into typing them.
+              Passwords get stolen all the time. Companies leak them, and fake websites trick people
+              into typing them in. Once you add the key to an account, your password isn’t enough to
+              get in. Somebody would need the actual key too.
             </p>
             <p>
-              A YubiKey is a <strong>thing</strong>. Once your account asks for it, knowing your
-              password isn’t enough. Someone would need the actual key off your actual keyring.
-            </p>
-            <p>
-              It can’t stop a company from losing your information. It can make a stolen password
-              useless on its own. To see what’s already out there, look up your email at{" "}
+              The key can’t stop a company from leaking your information. You can see which breaches
+              you’ve been in at{" "}
               <a href="https://haveibeenpwned.com" target="_blank" rel="noreferrer">
                 haveibeenpwned.com
               </a>
@@ -273,11 +262,11 @@ export default function YubiPage() {
       <RobotTest />
 
       <section className={s.section}>
-        <h2>Using it takes about three seconds</h2>
+        <h2>How to use it</h2>
         <ol className={s.steps}>
           <li>
             <h3>Sign in like normal</h3>
-            <p>The website will ask for your “security key” or “passkey.” That’s this thing.</p>
+            <p>The website will ask for a “security key” or “passkey.” That’s your YubiKey.</p>
           </li>
           <li>
             <h3>Plug it in, or hold it to your phone</h3>
@@ -300,12 +289,13 @@ export default function YubiPage() {
         <h2>Can’t I just use Apple passkeys?</h2>
         <div className={`${s.prose} ${s.versus}`}>
           <p>
-            For most things, yes, and you should! When your iPhone offers to save a passkey, say yes.
-            It’s much better than a password.
+            For most things, yes. If your iPhone offers to save a passkey, do it. It’s a lot safer
+            than a password.
           </p>
           <p>
-            But that puts all your keys in one place: your Apple account. Your YubiKey lives somewhere
-            else entirely, so one bad day can’t take everything.
+            The downside is that all of your passkeys are tied to your Apple account. The YubiKey is
+            separate, so if something happens to your phone or your Apple account, you can still get
+            into your email.
           </p>
         </div>
         <table className={s.compare}>
@@ -327,8 +317,8 @@ export default function YubiPage() {
           </tbody>
         </table>
         <p className={s.lede}>
-          <strong>So use both.</strong> Passkeys for the everyday stuff, and your YubiKey for the few
-          accounts that would ruin your week, starting with your email.
+          I’d use both: passkeys for most things, and the YubiKey for your email and anything else
+          you’d hate to lose.
         </p>
       </section>
 
@@ -337,8 +327,7 @@ export default function YubiPage() {
       <section className={s.section} id="more">
         <h2>What else can I do?</h2>
         <p className={s.lede}>
-          Your key protects your accounts. These protect your name, your number and your money. Unless
-          it says otherwise, they’re free.
+          A few other things worth doing. They’re all free except 1Password.
         </p>
         <ol className={s.extras}>
           {extras.map(({ when, title, text, links }) => (
@@ -363,7 +352,7 @@ export default function YubiPage() {
       </section>
 
       <section className={`${s.section} ${s.after}`}>
-        <h2>Good questions</h2>
+        <h2>Questions</h2>
         <div className={s.faq}>
           {questions.map(({ q, a }) => (
             <details key={q}>
@@ -375,19 +364,17 @@ export default function YubiPage() {
       </section>
 
       <section className={s.rule}>
-        <h2>One rule</h2>
+        <h2>If somebody calls you</h2>
         <p>
-          Only touch your key when <strong>you</strong> are the one signing in. If somebody calls and
-          asks you to touch it, or to read them a code, hang up. Even if they say they’re the bank.
-          Even if
-          they sound exactly like me.
+          Only touch the key when you’re the one signing in. If somebody calls and asks you to touch
+          it or read them a code, hang up, even if it sounds like me.
         </p>
       </section>
 
       <KnitBand />
       <footer className={s.footer}>
         <p className={s.signoff}>Merry Christmas!</p>
-        <p>Stuck? Call me and we’ll set it up together. Love, Alec</p>
+        <p>Call me if you get stuck and we’ll do it together. Love, Alec</p>
         <p className={s.ps}>
           P.S. An AI helped make this page, and another one runs this website. Neither has a finger.
         </p>

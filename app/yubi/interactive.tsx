@@ -36,9 +36,9 @@ export function HeroKey() {
       <div className={s.heroInner}>
         <div className={s.heroText}>
           <h1>You got a YubiKey!</h1>
-          <p>It’s a tiny key that keeps strangers and robots out of your accounts.</p>
+          <p>It’s a small key that keeps other people out of your accounts.</p>
           <p className={s.cue} role="status">
-            {lit ? "That’s the whole trick. A website asks, you touch the gold part." : "Go on, touch the gold part."}
+            {lit ? "That’s how you use it. When a website asks for your key, touch the gold part." : "Touch the gold part."}
           </p>
         </div>
         <div className={s.ornament}>
@@ -68,20 +68,20 @@ const LOCKS = [
   {
     name: "Just a password",
     safe: false,
-    headline: "It’s in. The cookies are gone.",
-    why: "It found your password in a leak from some shopping site you forgot about, then tried it on your email. It doesn’t even eat. It took the cookies out of spite.",
+    headline: "It got in and took the cookies.",
+    why: "Your password leaked from some other site, and you’d used the same one for your email.",
   },
   {
     name: "Password + texted code",
     safe: false,
-    headline: "It’s in. It took one phone call.",
-    why: "It called as “your bank,” sounded lovely, and asked for the code you just got. Texted codes beat passwords alone, but you can be talked out of one.",
+    headline: "It got in again.",
+    why: "It called pretending to be your bank and asked you to read back the code. Texted codes are still better than nothing.",
   },
   {
     name: "Password + YubiKey",
     safe: true,
-    headline: "Locked out. The cookies are safe.",
-    why: "It has your password, but the key is in your pocket and it has no fingers. A fake website won’t help it either: the key checks the site’s real address and won’t work on a copy.",
+    headline: "It can’t get in.",
+    why: "It has your password but not your key. A fake website won’t work either, because the key checks the site’s real address.",
   },
 ];
 
@@ -119,7 +119,7 @@ export function RobotTest() {
       <div className={s.nightInner}>
         <div>
           <h2>Can the robot get in?</h2>
-          <p>It already knows your password. Pick a lock and see how it does.</p>
+          <p>Say it already has your password. Pick how your account is locked.</p>
           <div className={s.locks} role="group" aria-label="Pick a lock">
             {LOCKS.map((l, i) => (
               <button key={l.name} type="button" aria-pressed={i === pick} onClick={() => setPick(i)}>
@@ -188,7 +188,7 @@ const GUIDES: Guide[] = [
       "Choose Passkeys and security keys, then Use a security key.",
       "Plug in your key and touch it when it blinks.",
       "Give it a name you’ll recognize, like “Christmas key.”",
-      "Back in 2-Step Verification, find Backup codes and print them. Don’t skip this one!",
+      "Back in 2-Step Verification, find Backup codes and print them.",
     ],
   },
   {
@@ -203,12 +203,12 @@ const GUIDES: Guide[] = [
       "Choose Face, fingerprint, PIN, or security key.",
       "If it offers to save to your computer, pick Security key instead.",
       "Plug in your key, enter or create its PIN, and touch it.",
-      "Back in the advanced security options, find Recovery code, make a new one and print it. Don’t skip this one!",
+      "Back in the advanced security options, find Recovery code, make a new one and print it.",
     ],
   },
   {
     name: "Apple",
-    note: "Skip this one for now. Apple only allows it if you have two keys, and you have one. If you ever buy a second, here’s how. Your iPhone, iPad and Mac need to be reasonably up to date (iOS 16.3 or macOS 13.2, or newer), and iCloud for Windows won’t work afterward.",
+    note: "Skip this one for now, because Apple makes you have two keys. If you ever buy a second one, here’s how to do it. Your iPhone, iPad and Mac need to be reasonably up to date (iOS 16.3 or macOS 13.2, or newer), and iCloud for Windows won’t work afterward.",
     href: "https://support.apple.com/en-us/102637",
     link: "Read Apple’s instructions",
     steps: [
@@ -222,7 +222,7 @@ const GUIDES: Guide[] = [
   },
   {
     name: "Everything else",
-    note: "Lots of sites work with YubiKeys, though some banks still don’t.",
+    note: "Lots of sites work with YubiKeys, but some banks still don’t.",
     steps: [
       "Sign in and look for Settings, then Security.",
       "Look for the words “security key,” “passkey,” or “two-factor.”",
@@ -280,15 +280,15 @@ export function SetupGuide() {
       <div className={s.setupInner}>
         <h2>Set it up</h2>
         <p className={s.lede}>
-          Start with your email. Whoever has your email can reset the password on almost everything
+          Start with your email, because it can be used to reset the password on almost everything
           else.
         </p>
         <div className={s.backup}>
-          <h3>You have one key, so print your backup codes</h3>
+          <h3>Print your backup codes</h3>
           <p>
-            Backup codes are one-time passwords that let you in if your key is lost. Print them the
-            same day you set up your key, and keep the paper at home with your passport and other
-            important things. Never read one to anybody who calls you.
+            You only have one key, so these are how you get in if you lose it. Each code works once.
+            Print them the same day you set up the key, and keep them somewhere safe at home. Don’t
+            read one to anybody over the phone.
           </p>
         </div>
         <p className={s.pin}>
@@ -324,9 +324,9 @@ export function SetupGuide() {
             })}
           </ul>
           <p className={s.finished} role="status">
-            {finished ? "All done! Somewhere, a robot is furious." : ""}
+            {finished ? "That’s it, you’re done." : ""}
           </p>
-          <p className={s.small}>Websites move their buttons around. If a name doesn’t match exactly, look for something close.</p>
+          <p className={s.small}>Websites change their menus a lot, so a button might have a slightly different name.</p>
         </div>
       </div>
     </section>
