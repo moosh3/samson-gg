@@ -236,7 +236,6 @@ export default function YubiPage() {
         <p>Stuck? Call me and we’ll set it up together. Love, Alec</p>
         <p className={s.ps}>
           P.S. An AI helped make this page, and another one runs this website. Neither has a finger.
-          We checked.
         </p>
       </footer>
     </main>
