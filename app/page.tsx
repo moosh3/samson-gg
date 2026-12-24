@@ -12,6 +12,7 @@ interface GraphNode {
   degree: number;
   component: number;
   component_size: number;
+  fresh: boolean;
 }
 
 interface GraphEdge {
@@ -87,6 +88,8 @@ const legend = (() => {
     .map(([group, count]) => ({ group, count, hue: hues.get(group) ?? 210 }))
     .sort((a, b) => b.count - a.count);
 })();
+
+const freshCount = data.nodes.filter((node) => node.fresh).length;
 
 export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -539,7 +542,7 @@ export default function Home() {
 
         const pulse = 0.5 + 0.5 * Math.sin(time * 1.4 + n.phase);
         let radius = n.radius * cam.zoom;
-        let alpha = 0.42 + pulse * 0.34;
+        let alpha = 0.42 + pulse * 0.34 + (n.fresh ? 0.12 : 0);
 
         const hovered = pointer.active
           ? clamp(1 - Math.hypot(sx - pointer.sx, sy - pointer.sy) / hoverRadiusScreen, 0, 1)
@@ -582,6 +585,15 @@ export default function Home() {
           gc.lineWidth = 1;
           gc.beginPath();
           gc.arc(sx, sy, radius * 1.9, 0, Math.PI * 2);
+          gc.stroke();
+        }
+
+        // Freshness aurora: pages revised in the last 30 days wear a warm ring.
+        if (n.fresh) {
+          gc.strokeStyle = `hsla(${hue}, 90%, 74%, ${0.22 * (0.7 + pulse * 0.3)})`;
+          gc.lineWidth = 0.9;
+          gc.beginPath();
+          gc.arc(sx, sy, radius * 1.35, 0, Math.PI * 2);
           gc.stroke();
         }
 
@@ -659,7 +671,7 @@ export default function Home() {
         </div>
         <div style={{ fontSize: 13, fontWeight: 600, marginTop: 3 }}>
           {data.meta.nodes.toLocaleString()} nodes · {data.meta.edges.toLocaleString()} edges ·{" "}
-          {data.meta.components.toLocaleString()} islands
+          {data.meta.components.toLocaleString()} islands · {freshCount.toLocaleString()} fresh
         </div>
       </div>
 
@@ -695,6 +707,19 @@ export default function Home() {
             <span style={{ color: "#71717a", fontSize: 9 }}>{entry.count.toLocaleString()}</span>
           </div>
         ))}
+        <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 4 }}>
+          <span
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: "50%",
+              background: "hsl(48 90% 70%)",
+              display: "inline-block",
+            }}
+          />
+          <span style={{ minWidth: 58 }}>fresh ≤30d</span>
+          <span style={{ color: "#71717a", fontSize: 9 }}>{freshCount.toLocaleString()}</span>
+        </div>
       </div>
 
       {/* Bottom-left: controls hint + selected-node card */}

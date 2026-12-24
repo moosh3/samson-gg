@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).parents[1] / "scripts" / "build_anonymous_graph.py"
-NODE_KEYS = {"id", "hue", "group", "degree", "component", "component_size"}
+NODE_KEYS = {"id", "hue", "group", "degree", "component", "component_size", "fresh"}
 EDGE_KEYS = {"source", "target"}
 
 

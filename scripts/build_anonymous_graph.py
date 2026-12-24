@@ -11,10 +11,12 @@ import argparse
 import json
 import re
 from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
 WIKILINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
+FRONT_UPDATED = re.compile(r"^updated:\s*(\d{4}-\d{2}-\d{2})\s*$", re.M)
 
 # Category -> hue. Category names are generic knowledge-base classes; they
 # say nothing about any specific page, title, or source.
@@ -40,6 +42,18 @@ DIR_GROUPS = {
     "household": "personal",
     "civic": "personal",
 }
+
+
+def is_fresh(path: Path, cutoff: date) -> bool:
+    """True when the page frontmatter `updated:` date falls inside the 30-day freshness window."""
+    text = path.read_text(encoding="utf-8")
+    match = FRONT_UPDATED.search(text[:3000])
+    if not match:
+        return False
+    try:
+        return date.fromisoformat(match.group(1)) >= cutoff
+    except ValueError:
+        return False
 
 
 def group_for(path: Path, brain: Path) -> str:
@@ -89,6 +103,7 @@ def build_graph(brain: Path) -> dict[str, Any]:
     files = source_files(brain)
     relative = {path.relative_to(brain).with_suffix("").as_posix(): path for path in files}
     node_id = {path: f"n{index:04d}" for index, path in enumerate(files, start=1)}
+    cutoff = date.today() - timedelta(days=30)
 
     nodes = [
         {
@@ -98,6 +113,7 @@ def build_graph(brain: Path) -> dict[str, Any]:
             "degree": 0,
             "component": 0,
             "component_size": 0,
+            "fresh": is_fresh(path, cutoff),
         }
         for path in files
     ]
