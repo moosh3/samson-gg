@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 WIKILINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
-FRONT_UPDATED = re.compile(r"^updated:\s*(\d{4}-\d{2}-\d{2})\s*$", re.M)
+FRONT_UPDATED = re.compile(r"^updated:\s*['\"]?(\d{4}-\d{2}-\d{2})", re.M)
 
 # Category -> hue. Category names are generic knowledge-base classes; they
 # say nothing about any specific page, title, or source.
