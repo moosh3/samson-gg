@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SituationMonitor from "./monitor";
 import "./status.css";
 
@@ -26,9 +27,9 @@ export default function StatusPage() {
               sitmon · headless mac mini · lincoln square, chicago
             </p>
           </div>
-          <a className="status-back font-mono" href="/">
+          <Link className="status-back font-mono" href="/">
             ← constellation
-          </a>
+          </Link>
         </header>
         <SituationMonitor />
         <footer className="status-foot font-mono">

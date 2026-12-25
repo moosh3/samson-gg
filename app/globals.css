@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-card: #16161f;
-  --border: #1e1e2e;
+  --bg-primary: #05070f;
+  --bg-secondary: #0a1224;
+  --bg-card: #101a2e;
+  --border: #1e2a44;
   --text-primary: #e4e4e7;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
@@ -14,6 +14,11 @@
   --accent-green: #4ade80;
   --glow-cyan: 0 0 20px rgba(34, 211, 238, 0.3);
   --glow-purple: 0 0 20px rgba(167, 139, 250, 0.3);
+  /* Winter night accents for the seasonal constellation redesign. */
+  --festive-santa: #e5484d;
+  --festive-pine: #34d399;
+  --festive-gold: #f5c451;
+  --festive-aurora: #40e0b2;
 }
 
 * {
@@ -25,7 +30,9 @@ html {
 }
 
 body {
-  background: var(--bg-primary);
+  background:
+    radial-gradient(120% 90% at 85% 12%, rgba(255, 238, 208, 0.06), transparent 55%),
+    linear-gradient(180deg, #04060e 0%, #0a1224 55%, #141f3a 100%);
   color: var(--text-primary);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;

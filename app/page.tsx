@@ -61,7 +61,38 @@ interface SelectionInfo {
   neighborCount: number;
 }
 
+interface Flake {
+  x: number;
+  y: number;
+  r: number;
+  vy: number;
+  phase: number;
+  drift: number;
+}
+
+interface TrailPoint {
+  x: number;
+  y: number;
+}
+
 const data = graphData as unknown as GraphData;
+
+const TAU = Math.PI * 2;
+
+/** Winter-night palette. Hues for graph categories stay untouched; these are scenery only. */
+const SKY = {
+  top: "#04060e",
+  mid: "#0a1224",
+  horizon: "#141f3a",
+  auroraTeal: "64, 224, 178",
+  auroraMint: "125, 249, 208",
+  auroraViolet: "167, 139, 250",
+  santa: "229, 72, 77",
+  pine: "52, 211, 153",
+  gold: "245, 196, 81",
+  moon: "255, 238, 208",
+  ink: "8, 11, 24",
+};
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const fract = (v: number) => v - Math.floor(v);
@@ -91,10 +122,226 @@ const legend = (() => {
 
 const freshCount = data.nodes.filter((node) => node.fresh).length;
 
+function roundRect(
+  gc: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  gc.beginPath();
+  gc.moveTo(x + r, y);
+  gc.arcTo(x + w, y, x + w, y + h, r);
+  gc.arcTo(x + w, y + h, x, y + h, r);
+  gc.arcTo(x, y + h, x, y, r);
+  gc.arcTo(x, y, x + w, y, r);
+  gc.closePath();
+}
+
+/** One reindeer silhouette, legs galloping on `beat`. */
+function drawReindeer(
+  gc: CanvasRenderingContext2D,
+  ox: number,
+  oy: number,
+  s: number,
+  ink: string,
+  rim: string,
+  beat: number,
+) {
+  gc.lineCap = "round";
+  gc.lineJoin = "round";
+
+  // Legs
+  gc.strokeStyle = ink;
+  gc.lineWidth = 2.6 * s;
+  gc.beginPath();
+  gc.moveTo(ox - 6 * s, oy + 3 * s);
+  gc.lineTo(ox - 11 * s + beat * 4 * s, oy + 16 * s);
+  gc.moveTo(ox + 6 * s, oy + 3 * s);
+  gc.lineTo(ox + 11 * s - beat * 4 * s, oy + 16 * s);
+  gc.stroke();
+
+  // Body
+  gc.fillStyle = ink;
+  gc.beginPath();
+  gc.ellipse(ox, oy, 13 * s, 6 * s, -0.12, 0, TAU);
+  gc.fill();
+
+  // Neck
+  gc.strokeStyle = ink;
+  gc.lineWidth = 4.2 * s;
+  gc.beginPath();
+  gc.moveTo(ox + 9 * s, oy - 3 * s);
+  gc.lineTo(ox + 19 * s, oy - 13 * s);
+  gc.stroke();
+
+  // Head
+  gc.fillStyle = ink;
+  gc.beginPath();
+  gc.ellipse(ox + 22 * s, oy - 15 * s, 4.6 * s, 3.2 * s, -0.4, 0, TAU);
+  gc.fill();
+
+  // Antlers
+  gc.strokeStyle = ink;
+  gc.lineWidth = 1.5 * s;
+  gc.beginPath();
+  gc.moveTo(ox + 20 * s, oy - 18 * s);
+  gc.lineTo(ox + 15 * s, oy - 27 * s);
+  gc.moveTo(ox + 20 * s, oy - 18 * s);
+  gc.lineTo(ox + 26 * s, oy - 25 * s);
+  gc.stroke();
+
+  // Moonlit rim along the back
+  gc.strokeStyle = rim;
+  gc.lineWidth = 1.1 * s;
+  gc.beginPath();
+  gc.ellipse(ox, oy, 13 * s, 6 * s, -0.12, Math.PI * 1.1, Math.PI * 2.0);
+  gc.stroke();
+}
+
+/** Santa's sleigh, drawn in local coordinates with +x pointing along travel. */
+function drawSleigh(gc: CanvasRenderingContext2D, scale: number, t: number) {
+  const ink = `rgba(${SKY.ink}, 0.95)`;
+  const rim = `rgba(${SKY.moon}, 0.45)`;
+  const beat = Math.sin(t * 9);
+
+  gc.save();
+  gc.scale(scale, scale);
+  gc.lineCap = "round";
+  gc.lineJoin = "round";
+
+  // Team
+  drawReindeer(gc, 48, -4, 1, ink, rim, beat);
+  drawReindeer(gc, 70, -2, 0.9, ink, rim, -beat);
+
+  // Harness
+  gc.strokeStyle = rim;
+  gc.lineWidth = 1.1;
+  gc.beginPath();
+  gc.moveTo(28, 4);
+  gc.lineTo(62, -4);
+  gc.moveTo(28, 8);
+  gc.lineTo(82, -2);
+  gc.stroke();
+
+  // Runner
+  gc.strokeStyle = ink;
+  gc.lineWidth = 3;
+  gc.beginPath();
+  gc.moveTo(-34, 14);
+  gc.lineTo(34, 14);
+  gc.quadraticCurveTo(46, 14, 50, 0);
+  gc.stroke();
+
+  // Body
+  gc.fillStyle = ink;
+  gc.beginPath();
+  gc.moveTo(-30, -4);
+  gc.quadraticCurveTo(-30, -13, -18, -13);
+  gc.lineTo(20, -13);
+  gc.quadraticCurveTo(33, -13, 33, -2);
+  gc.lineTo(26, 12);
+  gc.lineTo(-24, 12);
+  gc.closePath();
+  gc.fill();
+
+  // Moonlit top edge
+  gc.strokeStyle = rim;
+  gc.lineWidth = 1.2;
+  gc.beginPath();
+  gc.moveTo(-28, -7);
+  gc.quadraticCurveTo(-18, -14, 18, -14);
+  gc.quadraticCurveTo(30, -14, 33, -5);
+  gc.stroke();
+
+  // Gift sacks
+  gc.fillStyle = `rgba(${SKY.pine}, 0.9)`;
+  roundRect(gc, -24, -31, 19, 17, 4);
+  gc.fill();
+  roundRect(gc, -1, -29, 17, 15, 4);
+  gc.fill();
+
+  // Ribbons
+  gc.strokeStyle = `rgba(${SKY.gold}, 0.85)`;
+  gc.lineWidth = 1.6;
+  gc.beginPath();
+  gc.moveTo(-14.5, -31);
+  gc.lineTo(-14.5, -14);
+  gc.moveTo(-24, -23);
+  gc.lineTo(-5, -23);
+  gc.moveTo(7.5, -29);
+  gc.lineTo(7.5, -14);
+  gc.stroke();
+
+  // Santa
+  gc.fillStyle = `rgba(${SKY.santa}, 0.95)`;
+  gc.beginPath();
+  gc.arc(12, -27, 6, 0, TAU);
+  gc.fill();
+
+  // Beard
+  gc.fillStyle = "rgba(240, 244, 255, 0.9)";
+  gc.beginPath();
+  gc.ellipse(14, -22, 5, 3.4, 0.2, 0, TAU);
+  gc.fill();
+
+  // Hat
+  gc.fillStyle = `rgba(${SKY.santa}, 0.98)`;
+  gc.beginPath();
+  gc.moveTo(8, -31);
+  gc.quadraticCurveTo(16, -42, 24, -38);
+  gc.quadraticCurveTo(16, -36, 9, -30);
+  gc.closePath();
+  gc.fill();
+  gc.fillStyle = "rgba(248, 250, 255, 0.95)";
+  gc.beginPath();
+  gc.arc(24.5, -38, 2.6, 0, TAU);
+  gc.fill();
+
+  // Lead lantern
+  const glow = gc.createRadialGradient(40, 0, 0, 40, 0, 14);
+  glow.addColorStop(0, `rgba(${SKY.gold}, 0.85)`);
+  glow.addColorStop(1, `rgba(${SKY.gold}, 0)`);
+  gc.fillStyle = glow;
+  gc.beginPath();
+  gc.arc(40, 0, 14, 0, TAU);
+  gc.fill();
+  gc.fillStyle = `rgba(${SKY.gold}, 0.95)`;
+  gc.beginPath();
+  gc.arc(40, 0, 2.4, 0, TAU);
+  gc.fill();
+
+  gc.restore();
+}
+
+/** Scratch layer holding the crescent moon; punched out once and reused every frame. */
+const MOON_R = 100;
+
+function createMoonLayer(): HTMLCanvasElement {
+  const layer = document.createElement("canvas");
+  layer.width = 256;
+  layer.height = 256;
+  const ml = layer.getContext("2d");
+  if (!ml) return layer;
+  ml.fillStyle = `rgba(${SKY.moon}, 0.92)`;
+  ml.beginPath();
+  ml.arc(128, 128, MOON_R, 0, TAU);
+  ml.fill();
+  ml.globalCompositeOperation = "destination-out";
+  ml.beginPath();
+  ml.arc(128 - MOON_R * 0.45, 128 - MOON_R * 0.28, MOON_R * 0.92, 0, TAU);
+  ml.fill();
+  ml.globalCompositeOperation = "source-over";
+  return layer;
+}
+
 export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const selRef = useRef(-1);
   const [selection, setSelection] = useState<SelectionInfo | null>(null);
+  const [lap, setLap] = useState(0);
+  const [giftId, setGiftId] = useState<string | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -424,6 +671,8 @@ export default function Home() {
     };
 
     const handleResize = () => {
+      const prevWidth = width;
+      const prevHeight = height;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
@@ -431,6 +680,17 @@ export default function Home() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       gc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Keep the scenery anchored to the viewport instead of drifting off-screen.
+      const scaleX = width / Math.max(1, prevWidth);
+      const scaleY = height / Math.max(1, prevHeight);
+      for (const s of stars) {
+        s.x *= scaleX;
+        s.y *= scaleY;
+      }
+      for (const f of flakes) {
+        f.x *= scaleX;
+        f.y *= scaleY;
+      }
     };
 
     canvas.addEventListener("pointerdown", onPointerDown);
@@ -442,6 +702,7 @@ export default function Home() {
     window.addEventListener("resize", handleResize);
 
     // --- Background stars --------------------------------------------------------
+    // Stored in normalised coordinates so a resize keeps the sky intact.
     const stars = Array.from({ length: 260 }, () => ({
       x: rand() * width,
       y: rand() * height,
@@ -450,34 +711,267 @@ export default function Home() {
       phase: rand() * Math.PI * 2,
     }));
 
+    // A handful of brighter winter stars with a soft cross flare.
+    const brightStars = Array.from({ length: 9 }, () => ({
+      x: rand() * width,
+      y: rand() * height * 0.8,
+      size: rand() * 0.9 + 1.1,
+      phase: rand() * Math.PI * 2,
+    }));
+
+    // --- Snowfall ----------------------------------------------------------------
+    const flakes: Flake[] = Array.from({ length: 170 }, () => {
+      const depth = rand();
+      return {
+        x: rand() * width,
+        y: rand() * height,
+        r: 0.5 + depth * 2.1,
+        vy: 12 + depth * 52,
+        phase: rand() * TAU,
+        drift: 6 + depth * 16,
+      };
+    });
+
+    // --- Sleigh flight -----------------------------------------------------------
+    const LAP_SECONDS = 46;
+    const sleighTrail: TrailPoint[] = [];
+    let lastLap = 0;
+    let lastSleighX = -1;
+    let giftIndex = -1;
+    let giftUntil = -1;
+    let lastGiftProgress = -1;
+    const moonLayer = createMoonLayer();
+
+    function sleighPose(t: number) {
+      const p = fract(t / LAP_SECONDS);
+      const x = (-0.18 + p * 1.36) * width;
+      const y =
+        height * (0.16 + 0.05 * Math.sin(p * Math.PI)) +
+        Math.sin(t * 1.7) * Math.min(width, height) * 0.012;
+      return { x, y, p };
+    }
+
+    function dropGift(t: number, x: number, y: number) {
+      // The present lands on whichever node sits closest beneath the sleigh.
+      let best = -1;
+      let bestDist = Infinity;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.degree === 0) continue;
+        const dx = screenX(n) - x;
+        const dy = screenY(n) - y;
+        const d = dx * dx + dy * dy;
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      if (best < 0) return;
+      giftIndex = best;
+      giftUntil = t + 9;
+      setGiftId(nodes[best].id);
+    }
+
     let time = 0;
     let animId = 0;
 
-    function draw() {
-      time += 0.016;
-      gc.clearRect(0, 0, width, height);
-
-      // Nebula glow over the dark page background.
-      const backdrop = gc.createRadialGradient(
-        width / 2, height / 2, 0,
-        width / 2, height / 2, Math.hypot(width, height) * 0.62,
-      );
-      backdrop.addColorStop(0, "rgba(40, 56, 96, 0.26)");
-      backdrop.addColorStop(0.45, "rgba(28, 36, 62, 0.12)");
-      backdrop.addColorStop(1, "rgba(12, 14, 24, 0)");
-      gc.fillStyle = backdrop;
+    function drawSky(t: number) {
+      // Winter night: deep indigo overhead, colder light near the horizon.
+      const sky = gc.createLinearGradient(0, 0, 0, height);
+      sky.addColorStop(0, SKY.top);
+      sky.addColorStop(0.55, SKY.mid);
+      sky.addColorStop(1, SKY.horizon);
+      gc.fillStyle = sky;
       gc.fillRect(0, 0, width, height);
+
+      // Aurora curtains over the northern horizon.
+      gc.save();
+      gc.globalCompositeOperation = "screen";
+      const bands = [
+        { color: SKY.auroraTeal, base: 0.3, amp: 0.07, alpha: 0.2, speed: 0.055, thick: 120 },
+        { color: SKY.auroraMint, base: 0.42, amp: 0.05, alpha: 0.13, speed: -0.038, thick: 78 },
+        { color: SKY.auroraViolet, base: 0.22, amp: 0.09, alpha: 0.12, speed: 0.026, thick: 150 },
+      ];
+      for (const band of bands) {
+        const baseY = height * band.base;
+        const grad = gc.createLinearGradient(0, baseY - band.thick, 0, baseY + band.thick);
+        grad.addColorStop(0, `rgba(${band.color}, 0)`);
+        grad.addColorStop(0.45, `rgba(${band.color}, ${band.alpha})`);
+        grad.addColorStop(1, `rgba(${band.color}, 0)`);
+        gc.strokeStyle = grad;
+        gc.lineWidth = band.thick;
+        gc.beginPath();
+        for (let x = -40; x <= width + 40; x += 40) {
+          const y =
+            baseY +
+            Math.sin(x * 0.0042 + t * band.speed) * height * band.amp +
+            Math.sin(x * 0.0013 - t * band.speed * 0.7) * height * band.amp * 0.6;
+          if (x === -40) gc.moveTo(x, y);
+          else gc.lineTo(x, y);
+        }
+        gc.stroke();
+      }
+      gc.restore();
 
       // Distant starfield (screen space).
       gc.fillStyle = "#ffffff";
       for (const s of stars) {
-        const twinkle = 0.55 + 0.45 * Math.sin(time * 1.1 + s.phase);
+        const twinkle = 0.55 + 0.45 * Math.sin(t * 1.1 + s.phase);
         gc.globalAlpha = clamp(s.alpha + twinkle * 0.14, 0, 0.75);
         gc.beginPath();
-        gc.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        gc.arc(s.x, s.y, s.size, 0, TAU);
+        gc.fill();
+      }
+
+      // Winter stars with a faint cross flare.
+      for (const s of brightStars) {
+        const twinkle = 0.5 + 0.5 * Math.sin(t * 0.9 + s.phase);
+        const flare = s.size * (5 + twinkle * 4);
+        gc.globalAlpha = clamp(0.12 + twinkle * 0.24, 0, 0.5);
+        gc.strokeStyle = `rgba(${SKY.moon}, 0.9)`;
+        gc.lineWidth = 0.7;
+        gc.beginPath();
+        gc.moveTo(s.x - flare, s.y);
+        gc.lineTo(s.x + flare, s.y);
+        gc.moveTo(s.x, s.y - flare);
+        gc.lineTo(s.x, s.y + flare);
+        gc.stroke();
+        gc.globalAlpha = clamp(0.35 + twinkle * 0.45, 0, 0.9);
+        gc.fillStyle = "#ffffff";
+        gc.beginPath();
+        gc.arc(s.x, s.y, s.size * 0.9, 0, TAU);
         gc.fill();
       }
       gc.globalAlpha = 1;
+    }
+
+    function drawMoon() {
+      const mx = width * 0.84;
+      const my = height * 0.17;
+      const r = Math.min(width, height) * 0.035 + 12;
+      const halo = gc.createRadialGradient(mx, my, r * 0.6, mx, my, r * 7);
+      halo.addColorStop(0, `rgba(${SKY.moon}, 0.16)`);
+      halo.addColorStop(1, `rgba(${SKY.moon}, 0)`);
+      gc.fillStyle = halo;
+      gc.beginPath();
+      gc.arc(mx, my, r * 7, 0, TAU);
+      gc.fill();
+
+      // The crescent is carved on a scratch layer so the sky is not punched out.
+      const scale = r / MOON_R;
+      gc.drawImage(
+        moonLayer,
+        mx - 128 * scale,
+        my - 128 * scale,
+        256 * scale,
+        256 * scale,
+      );
+    }
+
+    function drawDistantComet(t: number) {
+      const period = 96;
+      const p = fract(t / period);
+      const visible = p < 0.16;
+      if (!visible) return;
+      const q = p / 0.16;
+      const x = -120 + (width + 260) * q;
+      const y = height * (0.08 + 0.22 * q);
+      const tail = 90 + q * 40;
+      const alpha = clamp(Math.sin(q * Math.PI) * 0.9, 0, 1);
+
+      gc.save();
+      gc.globalCompositeOperation = "screen";
+      for (let i = 0; i < 16; i++) {
+        const f = i / 16;
+        const px = x - tail * f;
+        const py = y - tail * f * 0.42;
+        gc.globalAlpha = alpha * (1 - f) * 0.5;
+        gc.fillStyle = `rgba(${SKY.gold}, 1)`;
+        gc.beginPath();
+        gc.arc(px, py, 2.6 * (1 - f * 0.7), 0, TAU);
+        gc.fill();
+      }
+      const glow = gc.createRadialGradient(x, y, 0, x, y, 22);
+      glow.addColorStop(0, `rgba(255, 252, 235, ${alpha})`);
+      glow.addColorStop(1, `rgba(${SKY.gold}, 0)`);
+      gc.globalAlpha = 1;
+      gc.fillStyle = glow;
+      gc.beginPath();
+      gc.arc(x, y, 22, 0, TAU);
+      gc.fill();
+      gc.restore();
+    }
+
+    function drawSleighScene(t: number) {
+      const { x, y, p } = sleighPose(t);
+
+      // The sleigh loops off-screen; drop the trail so it never streaks across the sky.
+      if (lastSleighX >= 0 && x < lastSleighX) sleighTrail.length = 0;
+      lastSleighX = x;
+
+      // Comet trail behind the sleigh.
+      sleighTrail.push({ x, y });
+      if (sleighTrail.length > 70) sleighTrail.shift();
+      gc.save();
+      gc.globalCompositeOperation = "screen";
+      for (let i = 0; i < sleighTrail.length; i++) {
+        const point = sleighTrail[i];
+        const f = i / Math.max(1, sleighTrail.length - 1);
+        const fade = f * f;
+        const twinkle = 0.6 + 0.4 * Math.sin(t * 6 + i * 0.7);
+        gc.globalAlpha = fade * 0.7 * twinkle;
+        gc.fillStyle = `rgba(${SKY.gold}, 1)`;
+        gc.beginPath();
+        gc.arc(point.x - f * 34, point.y - f * 12, 1.1 + f * 2.2, 0, TAU);
+        gc.fill();
+      }
+      gc.restore();
+
+      const scale = clamp(Math.min(width, height) / 1150, 0.5, 1.25);
+      const bob = Math.sin(t * 2.3) * 3;
+      gc.save();
+      gc.translate(x, y + bob);
+      const tilt = Math.sin(t * 1.7) * 0.045;
+      gc.rotate(tilt);
+      drawSleigh(gc, scale, t);
+      gc.restore();
+
+      // A present drops from the sleigh as it crosses the apex of its arc.
+      if (lastGiftProgress < 0.45 && p >= 0.45) dropGift(t, x, y);
+      lastGiftProgress = p;
+
+      // Lap counter for the status readout.
+      const lap = Math.floor(t / LAP_SECONDS);
+      if (lap !== lastLap) {
+        lastLap = lap;
+        setLap(lap);
+      }
+    }
+
+    function drawSnow(t: number, dt: number) {
+      gc.fillStyle = "#ffffff";
+      for (const f of flakes) {
+        f.y += f.vy * dt;
+        f.x += Math.sin(t * 0.8 + f.phase) * f.drift * dt;
+        if (f.y > height + 6) {
+          f.y = -6;
+          f.x = rand() * width;
+        }
+        if (f.x < -6) f.x = width + 6;
+        if (f.x > width + 6) f.x = -6;
+        gc.globalAlpha = clamp(0.14 + f.r * 0.24, 0, 0.72);
+        gc.beginPath();
+        gc.arc(f.x, f.y, f.r, 0, TAU);
+        gc.fill();
+      }
+      gc.globalAlpha = 1;
+    }
+
+    function draw(t: number, dt: number) {
+      gc.clearRect(0, 0, width, height);
+      drawSky(t);
+      drawMoon();
+      drawDistantComet(t);
 
       const selIdx = selRef.current;
       const egoNodes: Set<number> | null =
@@ -517,11 +1011,11 @@ export default function Home() {
 
         // Travelling glint along readable edges.
         if (opacity >= 0.1 && selIdx < 0) {
-          const t = fract(time * 0.31 + edge.seed * 0.6180339);
-          const px = ax + (bx - ax) * t;
-          const py = ay + (by - ay) * t;
+          const g = fract(t * 0.31 + edge.seed * 0.6180339);
+          const px = ax + (bx - ax) * g;
+          const py = ay + (by - ay) * g;
           gc.beginPath();
-          gc.arc(px, py, clamp(lineWidth * 0.9, 0.6, 2.2), 0, Math.PI * 2);
+          gc.arc(px, py, clamp(lineWidth * 0.9, 0.6, 2.2), 0, TAU);
           gc.fillStyle = `hsla(${edge.hueA}, 90%, 82%, ${opacity * 0.85})`;
           gc.fill();
         }
@@ -540,7 +1034,7 @@ export default function Home() {
         const sy = screenY(n);
         if (sx < -40 || sy < -40 || sx > width + 40 || sy > height + 40) continue;
 
-        const pulse = 0.5 + 0.5 * Math.sin(time * 1.4 + n.phase);
+        const pulse = 0.5 + 0.5 * Math.sin(t * 1.4 + n.phase);
         let radius = n.radius * cam.zoom;
         let alpha = 0.42 + pulse * 0.34 + (n.fresh ? 0.12 : 0);
 
@@ -575,7 +1069,7 @@ export default function Home() {
           grad.addColorStop(1, `hsla(${hue}, 82%, 70%, 0)`);
           gc.fillStyle = grad;
           gc.beginPath();
-          gc.arc(sx, sy, glowSize, 0, Math.PI * 2);
+          gc.arc(sx, sy, glowSize, 0, TAU);
           gc.fill();
         }
 
@@ -584,7 +1078,7 @@ export default function Home() {
           gc.strokeStyle = `hsla(${hue}, 78%, 64%, ${0.18 * (0.6 + pulse * 0.4)})`;
           gc.lineWidth = 1;
           gc.beginPath();
-          gc.arc(sx, sy, radius * 1.9, 0, Math.PI * 2);
+          gc.arc(sx, sy, radius * 1.9, 0, TAU);
           gc.stroke();
         }
 
@@ -593,16 +1087,32 @@ export default function Home() {
           gc.strokeStyle = `hsla(${hue}, 90%, 74%, ${0.22 * (0.7 + pulse * 0.3)})`;
           gc.lineWidth = 0.9;
           gc.beginPath();
-          gc.arc(sx, sy, radius * 1.35, 0, Math.PI * 2);
+          gc.arc(sx, sy, radius * 1.35, 0, TAU);
           gc.stroke();
         }
 
         gc.fillStyle = `hsl(${hue} 78% 64%)`;
         gc.globalAlpha = alpha;
         gc.beginPath();
-        gc.arc(sx, sy, radius, 0, Math.PI * 2);
+        gc.arc(sx, sy, radius, 0, TAU);
         gc.fill();
         gc.globalAlpha = 1;
+
+        // A present just landed here: gold ribbon ring, then Santa's red wrap.
+        if (i === giftIndex && t < giftUntil) {
+          const life = clamp((giftUntil - t) / 9, 0, 1);
+          const giftPulse = 0.5 + 0.5 * Math.sin(t * 3.4);
+          gc.strokeStyle = `rgba(${SKY.gold}, ${0.55 * life * (0.6 + giftPulse * 0.4)})`;
+          gc.lineWidth = 1.3;
+          gc.beginPath();
+          gc.arc(sx, sy, radius * 1.75 + giftPulse * 2.4, 0, TAU);
+          gc.stroke();
+          gc.strokeStyle = `rgba(${SKY.santa}, ${0.4 * life})`;
+          gc.lineWidth = 1;
+          gc.beginPath();
+          gc.arc(sx, sy, radius * 2.25 + giftPulse * 3.2, 0, TAU);
+          gc.stroke();
+        }
 
         // Focus rings around the selected node.
         if (isSelected) {
@@ -610,18 +1120,31 @@ export default function Home() {
             gc.strokeStyle = `hsla(${hue}, 88%, 74%, ${0.28})`;
             gc.lineWidth = 1.2;
             gc.beginPath();
-            gc.arc(sx, sy, radius * r + pulse * 2, 0, Math.PI * 2);
+            gc.arc(sx, sy, radius * r + pulse * 2, 0, TAU);
             gc.stroke();
           }
         }
       }
 
-      // Gentle continuous settling keeps the web alive without jitter.
-      applyForces(0.06);
-      animId = requestAnimationFrame(draw);
+      // Santa crosses above the constellation.
+      drawSleighScene(t);
+      drawSnow(t, dt);
     }
 
-    draw();
+    let previous = performance.now();
+
+    function loop(now: number) {
+      const dt = clamp((now - previous) / 1000, 0, 0.05);
+      previous = now;
+      time += dt;
+      draw(time, dt);
+
+      // Gentle continuous settling keeps the web alive without jitter.
+      applyForces(0.06);
+      animId = requestAnimationFrame(loop);
+    }
+
+    animId = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(animId);
@@ -643,7 +1166,7 @@ export default function Home() {
         ref={canvasRef}
         className="absolute inset-0"
         style={{ display: "block" }}
-        aria-label="Anonymous knowledge constellation: an interactive graph of nodes and edges"
+        aria-label="Anonymous knowledge constellation: an interactive graph of nodes and edges, seen under a winter sky with Santa's sleigh crossing the aurora"
       />
 
       {/* Scanlines */}
@@ -669,9 +1192,56 @@ export default function Home() {
         <div style={{ fontSize: 10, letterSpacing: "0.14em", opacity: 0.55 }}>
           samson.gg · knowledge constellation
         </div>
-        <div style={{ fontSize: 13, fontWeight: 600, marginTop: 3 }}>
+        <div
+          style={{
+            fontSize: 13,
+            fontWeight: 600,
+            marginTop: 3,
+            color: "var(--festive-gold)",
+          }}
+        >
           {data.meta.nodes.toLocaleString()} nodes · {data.meta.edges.toLocaleString()} edges ·{" "}
           {data.meta.components.toLocaleString()} islands · {freshCount.toLocaleString()} fresh
+        </div>
+        <div style={{ fontSize: 10, marginTop: 3, opacity: 0.6, letterSpacing: "0.08em" }}>
+          winter night · aurora active · sleigh overhead
+        </div>
+      </div>
+
+      {/* Top-right: Santa status */}
+      <div
+        className="pointer-events-none z-30"
+        style={{
+          position: "fixed",
+          right: 14,
+          top: 14,
+          fontFamily: "var(--font-geist-mono, ui-monospace), SFMono-Regular, Menlo, monospace",
+          color: "#e4e4e7",
+          background: "rgba(10, 14, 28, 0.55)",
+          border: "1px solid rgba(245, 196, 81, 0.28)",
+          borderRadius: 10,
+          padding: "8px 11px",
+          fontSize: 10,
+          lineHeight: 1.6,
+          minWidth: 168,
+        }}
+      >
+        <div
+          style={{
+            color: "var(--festive-santa)",
+            fontWeight: 700,
+            letterSpacing: "0.16em",
+            fontSize: 10,
+          }}
+        >
+          SANTA IS HERE
+        </div>
+        <div style={{ color: "#a1a1aa" }}>
+          sleigh pass {lap.toLocaleString()} · comet overhead
+        </div>
+        <div style={{ color: "#71717a" }}>
+          aurora <span style={{ color: "var(--festive-pine)" }}>●</span> snow{" "}
+          <span style={{ color: "var(--festive-pine)" }}>●</span> gifts landing
         </div>
       </div>
 
@@ -684,7 +1254,7 @@ export default function Home() {
           bottom: 14,
           fontFamily: "var(--font-geist-mono, ui-monospace), SFMono-Regular, Menlo, monospace",
           color: "#a1a1aa",
-          background: "rgba(13, 14, 24, 0.55)",
+          background: "rgba(10, 14, 28, 0.55)",
           padding: "7px 9px",
           borderRadius: 8,
           border: "1px solid rgba(255,255,255,0.09)",
@@ -720,6 +1290,44 @@ export default function Home() {
           <span style={{ minWidth: 58 }}>fresh ≤30d</span>
           <span style={{ color: "#71717a", fontSize: 9 }}>{freshCount.toLocaleString()}</span>
         </div>
+        <div
+          style={{
+            marginTop: 5,
+            paddingTop: 5,
+            borderTop: "1px solid rgba(255,255,255,0.09)",
+            color: "#71717a",
+            fontSize: 9,
+            letterSpacing: "0.1em",
+          }}
+        >
+          scene
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <span
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: "50%",
+              background: "var(--festive-gold)",
+              boxShadow: "0 0 8px rgba(245, 196, 81, 0.6)",
+              display: "inline-block",
+            }}
+          />
+          <span style={{ minWidth: 58 }}>sleigh trail</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <span
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: "50%",
+              background: "var(--festive-santa)",
+              boxShadow: "0 0 8px rgba(229, 72, 77, 0.6)",
+              display: "inline-block",
+            }}
+          />
+          <span style={{ minWidth: 58 }}>present landed</span>
+        </div>
       </div>
 
       {/* Bottom-left: controls hint + selected-node card */}
@@ -746,8 +1354,8 @@ export default function Home() {
             position: "fixed",
             left: 16,
             bottom: 50,
-            background: "rgba(20, 20, 34, 0.85)",
-            border: "1px solid rgba(255,255,255,0.14)",
+            background: "rgba(14, 18, 34, 0.88)",
+            border: "1px solid rgba(229, 72, 77, 0.35)",
             borderRadius: 10,
             padding: "10px 12px",
             fontFamily: "var(--font-geist-mono, ui-monospace), SFMono-Regular, Menlo, monospace",
@@ -778,6 +1386,11 @@ export default function Home() {
               ? ` +${selection.neighborCount - selection.neighbors.length} more`
               : ""}
           </div>
+          {giftId === selection.id && (
+            <div style={{ marginTop: 4, color: "var(--festive-gold)", fontSize: 10 }}>
+              ★ a present landed here tonight
+            </div>
+          )}
         </div>
       )}
     </div>
